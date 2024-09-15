@@ -6,6 +6,7 @@ Here you will find documentation on the use of R3D assets, tutorials on how to c
 
 # Guides for creating your own assets using R3D as a base
 [Creating your very own Fixed Wing Aircraft](https://github.com/ralian/R3D_CORE/wiki/Creating-your-very-own-Fixed-Wing-Aircraft)
-[Fixed Wing Component Properties] (https://github.com/ralian/R3D_CORE/wiki/Fixed-Wing-Component)
+
+[Fixed Wing Component Properties](https://github.com/ralian/R3D_CORE/wiki/Fixed-Wing-Component)
 
 # Hints & Tips for modding Reforger
