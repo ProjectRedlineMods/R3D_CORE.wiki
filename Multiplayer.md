@@ -1,0 +1,45 @@
+# Multiplayer
+
+R3D aircraft work the same in single player and on a dedicated server. This page explains who decides what, so that your own components and scripts stay correct in multiplayer.
+
+## Who owns the aircraft
+
+- **Parked, or flown by AI or the autopilot:** the server simulates it.
+- **Flown by a player:** the pilot's machine simulates it (like any vanilla vehicle), and the server and the other clients follow.
+- `NwkPlaneMovementComponent` sends the aircraft's position and motion from whoever simulates it. A parked aircraft sends a slow heartbeat instead of 20 updates a second.
+
+## Who decides
+
+| Kind of state | Where it is decided | How others see it |
+| --- | --- | --- |
+| Engines on/off, power, APU, gear, ramp, seats, jump lights, signals from actions | the **server** (actions call `Rpc_Server_*` on the controller, or act in `PerformAction` on the server) | replicated signals and properties |
+| Flying: controls, thrust, wings, engines spooling | the machine that **simulates** the aircraft | movement sync; engines follow the pilot's shared throttle |
+| Autopilot commands | the **authority** (server, or the single-player game) | replicated; the simulating machine flies them |
+| Weight | every machine, from replicated state (supplies, fuel, cargo, seats) | nothing extra is sent |
+| HUD, MFDs, prop blur, pilot hand animation | **each player's own machine**, from replicated state | not replicated; nothing runs on a dedicated server |
+| Terrain warnings and automatic fly-up | each machine with a player aboard, and the machine that **simulates** the aircraft (the fly-up flies there, which can be the server) | warning signals are local, not replicated |
+| Paratroop jumps, airdrops, cargo loading | the **server** | the server spawns or moves the entities |
+
+## Rules for your own code
+
+- **Authority checks:** use `!rplComponent.IsProxy()` (or `Replication.IsServer()` for server-only work), not `IsMaster()`. Once a client flies the aircraft the server is no longer its master, but it is still the authority for commands.
+- **Change state on the server, read it everywhere.** An action that changes something should do it on the server and let it replicate; drawing and sound should read replicated state locally.
+- **Visual-only components** should do nothing on a dedicated server: it has no screen.
+- **Physics on another machine:** a body handed to another machine (e.g. a canopy given to the jumper's machine) can arrive asleep, and `EOnSimulate` doesn't run for a sleeping body. Wake it from `EOnFrame`.
+
+## Streaming
+
+The server only sends each client the entities near that player. An aircraft flown by the server (AI, autopilot) can move far from where its passengers' cameras were, and would stream out of their game, taking their seat with it. Core keeps an aircraft **always streamed to every player seated in it** (`NwkPlaneMovementComponent`), and lets go when they leave.
+
+## Testing
+
+Test on a local dedicated server with a client on the same PC:
+
+1. Start the dedicated server with your scenario.
+2. Connect a client.
+3. Check as the pilot, as a passenger while the AI or the autopilot flies, and as a jumper.
+
+Watch both machines' logs. Things that only show up in multiplayer:
+- a seat or an entity disappearing on the client;
+- a state change made on the client that never reaches the server;
+- an effect that plays on the server but not on the clients.
