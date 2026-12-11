@@ -33,7 +33,7 @@ PAGES = [
      'Paratroop doors and jump lights, the loadmaster, parachutes, cargo loading and airdrop, and the cargo ramp. '
      'See [[Tutorial: Paratroops and Airdrop|Tutorial-Paratroops-and-Airdrop]].',
      [r'^R3D_Paratroop', r'^R3D_Parachute', r'^R3D_JumpLight', r'^R3D_JumpMode', r'^R3D_AirdropCargo', r'^ZEL_',
-      r'^R3D_LoadableCargo', r'^R3D_LoadAircraftCargo', r'^R3D_RampState', r'^R3D_ToggleAircraftRamp']),
+      r'^R3D_LoadableCargo', r'^R3D_LoadAircraftCargo', r'^R3D_AircraftCargo', r'^R3D_RampState', r'^R3D_ToggleAircraftRamp']),
     ('Reference-Vehicle-Parts-and-Actions', 'Vehicle parts and actions',
      'Seats, portals, colliders and the cockpit actions (engines, APU, power, gear, autostart).',
      [r'^R3D_FoldingSeat', r'^R3D_FoldSeat', r'^R3D_StandUp', r'^R3D_SignalPortal', r'^R3D_PortalSignal',
@@ -103,9 +103,6 @@ FALLBACK = {
     'R3D_ToggleAircraftRampAction.m_RampName': 'Name of the ramp in the action text ("Set %1: Down")',
     'R3D_ToggleAircraftRampAction.m_RampStates': 'The ramp positions the action cycles through, in order',
     'R3D_ToggleAircraftRampAction.m_DefaultState': 'Index of the state the ramp starts in',
-    'R3D_LoadAircraftCargoAction.RampBoneName': 'Ramp bone the action reads to tell whether the ramp is down (loading) or open (unloading); the angles are the C-130''s for now, see the cargo tutorial',
-    'R3D_LoadAircraftCargoAction.LoadingPos': 'Point behind the ramp, model space, where cargo is looked for',
-    'R3D_LoadAircraftCargoAction.MaxLoadDist': 'Cargo within this distance of the loading point can be loaded, metres',
     'R3D_ToggleAircraftEngineAction.idx': 'Engine number this action starts or stops (ADM_EngineComponent Eng Index); -1 for all engines',
 }
 MISSING = []

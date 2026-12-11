@@ -4,7 +4,7 @@ Paratroop doors and jump lights, the loadmaster, parachutes, cargo loading and a
 
 _Generated from the code by `tools/make_reference.py`: edit the comments and `[Attribute]` descriptions in Core, then re-run it, rather than editing this page._
 
-**On this page:** [ZEL_PilotHelmet](#zel_pilothelmet), [R3D_ParachuteExit](#r3d_parachuteexit), [R3D_JumpLightFixture](#r3d_jumplightfixture), [R3D_ParatroopDropComponent](#r3d_paratroopdropcomponent), [R3D_ParachuteJumpAction](#r3d_parachutejumpaction), [R3D_JumpLightAction](#r3d_jumplightaction), [R3D_JumpModeAction](#r3d_jumpmodeaction), [R3D_AirdropCargoAction](#r3d_airdropcargoaction), [ZEL_ParachuteComponent](#zel_parachutecomponent), [R3D_LoadableCargoSlot](#r3d_loadablecargoslot), [R3D_LoadableCargoComponent](#r3d_loadablecargocomponent), [R3D_LoadAircraftCargoAction](#r3d_loadaircraftcargoaction), [R3D_RampState](#r3d_rampstate), [R3D_ToggleAircraftRampAction](#r3d_toggleaircraftrampaction)
+**On this page:** [ZEL_PilotHelmet](#zel_pilothelmet), [R3D_ParachuteExit](#r3d_parachuteexit), [R3D_JumpLightFixture](#r3d_jumplightfixture), [R3D_ParatroopDropComponent](#r3d_paratroopdropcomponent), [R3D_ParachuteJumpAction](#r3d_parachutejumpaction), [R3D_JumpLightAction](#r3d_jumplightaction), [R3D_JumpModeAction](#r3d_jumpmodeaction), [R3D_AirdropCargoAction](#r3d_airdropcargoaction), [ZEL_ParachuteComponent](#zel_parachutecomponent), [R3D_AircraftCargoComponent](#r3d_aircraftcargocomponent), [R3D_LoadableCargoSlot](#r3d_loadablecargoslot), [R3D_LoadableCargoComponent](#r3d_loadablecargocomponent), [R3D_LoadAircraftCargoAction](#r3d_loadaircraftcargoaction), [R3D_RampState](#r3d_rampstate), [R3D_ToggleAircraftRampAction](#r3d_toggleaircraftrampaction)
 
 ## ZEL_PilotHelmet
 
@@ -81,7 +81,7 @@ Paratroopers out of an aircraft: each jumper goes straight from their cargo seat
 - `int JumpedCount()`
 - `bool IsDropping()`
 - `bool IsAirborne()`: Flying: off the ground and moving (cargo is airdropped, not unloaded)
-- `IEntity LoadedCargo()`: What is in the aircraft's cargo slot (R3D_LoadableCargoSlot)
+- `IEntity LoadedCargo()`: What the aircraft has loaded, the same on every machine (R3D_AircraftCargoComponent)
 - `string WhyNoAirdrop()`: Why the cargo cannot be airdropped now ("" when it can)
 - `float Airspeed()`: Airspeed, m/s: the ground velocity with the wind taken out, as the flight model and the canopies see it
 - `IEntity DropCargo()`: Server: the loadmaster airdrops the cargo: out over the ramp's lip at the aircraft's speed, less the extraction, under a canopy (a cluster for a heavy load) that opens once it is clear of the tail. Returns the cargo, or null.
@@ -96,7 +96,7 @@ Paratroopers out of an aircraft: each jumper goes straight from their cargo seat
 
 ## R3D_ParachuteJumpAction
 
-`class R3D_ParachuteJumpAction` : `ScriptedUserAction` · [scripts/Game/Parachutes/R3D_ParatroopDropComponent.c:798](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Parachutes/R3D_ParatroopDropComponent.c#L798)
+`class R3D_ParachuteJumpAction` : `ScriptedUserAction` · [scripts/Game/Parachutes/R3D_ParatroopDropComponent.c:782](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Parachutes/R3D_ParatroopDropComponent.c#L782)
 
 A passenger's "Jump": out through the next open exit under a static-line canopy
 
@@ -112,7 +112,7 @@ A passenger's "Jump": out through the next open exit under a static-line canopy
 
 ## R3D_JumpLightAction
 
-`class R3D_JumpLightAction` : `ScriptedUserAction` · [scripts/Game/Parachutes/R3D_ParatroopDropComponent.c:842](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Parachutes/R3D_ParatroopDropComponent.c#L842)
+`class R3D_JumpLightAction` : `ScriptedUserAction` · [scripts/Game/Parachutes/R3D_ParatroopDropComponent.c:826](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Parachutes/R3D_ParatroopDropComponent.c#L826)
 
 The loadmaster's jump light switch: one action per state (Red, Green, Off), shown when it would change the light
 
@@ -132,7 +132,7 @@ The loadmaster's jump light switch: one action per state (Red, Green, Off), show
 
 ## R3D_JumpModeAction
 
-`class R3D_JumpModeAction` : `ScriptedUserAction` · [scripts/Game/Parachutes/R3D_ParatroopDropComponent.c:898](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Parachutes/R3D_ParatroopDropComponent.c#L898)
+`class R3D_JumpModeAction` : `ScriptedUserAction` · [scripts/Game/Parachutes/R3D_ParatroopDropComponent.c:882](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Parachutes/R3D_ParatroopDropComponent.c#L882)
 
 The loadmaster's jump mode: one action per mode, shown when it would change it
 
@@ -151,7 +151,7 @@ The loadmaster's jump mode: one action per mode, shown when it would change it
 
 ## R3D_AirdropCargoAction
 
-`class R3D_AirdropCargoAction` : `ScriptedUserAction` · [scripts/Game/Parachutes/R3D_ParatroopDropComponent.c:933](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Parachutes/R3D_ParatroopDropComponent.c#L933)
+`class R3D_AirdropCargoAction` : `ScriptedUserAction` · [scripts/Game/Parachutes/R3D_ParatroopDropComponent.c:917](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Parachutes/R3D_ParatroopDropComponent.c#L917)
 
 The loadmaster airdrops the loaded cargo (a vehicle or a pallet) over the ramp, under a canopy
 
@@ -203,6 +203,23 @@ The loadmaster airdrops the loaded cargo (a vehicle or a pallet) over the ramp, 
 
 </details>
 
+## R3D_AircraftCargoComponent
+
+`class R3D_AircraftCargoComponent` : `ScriptComponent` · [scripts/Game/Vehicles/Miscellaneous/R3D_AircraftCargoComponent.c:9](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Vehicles/Miscellaneous/R3D_AircraftCargoComponent.c#L9)
+
+The aircraft's one load, held in the R3D_LoadableCargoSlot of its SlotManagerComponent, kept the same on every machine. Putting an entity in a slot only happens on the machine that does it, so the server alone loads and releases (SetCargo, ReleaseCargo) and the loaded cargo's replication id goes to every machine, players who join later included; each one then puts the same entity in its own copy of the slot. Read the load with GetCargo(). Used by R3D_LoadAircraftCargoAction and R3D_ParatroopDropComponent (airdrop). Needs an RplComponent on the aircraft.
+
+<details><summary>Script functions</summary>
+
+- `R3D_AircraftCargoComponent Find(IEntity aircraft)`: The cargo component of the aircraft (or of the aircraft a part belongs to), or null
+- `R3D_LoadableCargoSlot GetSlot()`: The aircraft's cargo slot (the first R3D_LoadableCargoSlot), or null
+- `IEntity GetCargo()`: What is loaded (on every machine), or null
+- `string WhyNotLoadable(IEntity cargo)`: Why this cargo cannot be loaded ("" when it can). Replicated cargo only (others would not be seen loaded by the other machines), and nobody inside: a vehicle with someone in it, or still simulated by a player's machine, would be moved by that machine, not by the slot.
+- `bool SetCargo(IEntity cargo)`: Server: puts cargo in the slot, on every machine. False if not the server, no slot, already loaded, or WhyNotLoadable says no.
+- `IEntity ReleaseCargo()`: Server: takes the cargo out of the slot, on every machine, and returns it (null if nothing was loaded). Where it goes next is up to the caller; its own replication carries that to the other machines.
+
+</details>
+
 ## R3D_LoadableCargoSlot
 
 `class R3D_LoadableCargoSlot` : `EntitySlotInfo` · [scripts/Game/Vehicles/Miscellaneous/R3D_LoadAircraftCargoAction.c:1](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Vehicles/Miscellaneous/R3D_LoadAircraftCargoAction.c#L1)
@@ -225,25 +242,28 @@ Marks something that is not a vehicle (a 463L pallet) as cargo an aircraft can l
 
 ## R3D_LoadAircraftCargoAction
 
-`class R3D_LoadAircraftCargoAction` : `ScriptedUserAction` · [scripts/Game/Vehicles/Miscellaneous/R3D_LoadAircraftCargoAction.c:17](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Vehicles/Miscellaneous/R3D_LoadAircraftCargoAction.c#L17)
+`class R3D_LoadAircraftCargoAction` : `ScriptedUserAction` · [scripts/Game/Vehicles/Miscellaneous/R3D_LoadAircraftCargoAction.c:22](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Vehicles/Miscellaneous/R3D_LoadAircraftCargoAction.c#L22)
+
+Loads the nearest vehicle (or R3D_LoadableCargoComponent cargo) behind the ramp into the aircraft's cargo slot (R3D_LoadableCargoSlot), and unloads it. The aircraft needs an R3D_AircraftCargoComponent, which keeps the load the same on every machine. The ramp is read from its bone, which follows the animation (the ramp signal jumps straight to its target): loading needs the ramp down on the ground, unloading needs it open. Set the two bone angles for your aircraft; with no ramp bone the action works whatever the ramp does.
 
 | Setting | Type | Default | Description |
 | --- | --- | --- | --- |
-| `RampBoneName` | `string` |  | Ramp bone the action reads to tell whether the ramp is down (loading) or open (unloading); the angles are the C-130s for now, see the cargo tutorial |
-| `SlotName` | `string` |  | TODO does nothing, would be needed for multi slots |
-| `LoadingPos` | `vector` |  | Point behind the ramp, model space, where cargo is looked for |
-| `MaxLoadDist` | `float` | 5.0 | Cargo within this distance of the loading point can be loaded, metres |
+| `RampBoneName` | `string` |  | Ramp bone read to tell whether the ramp is down or open; empty: no ramp check |
+| `RampOpenAngle` | `float` | 0 | Ramp bone angle (degrees, as Math3D.MatrixToAngles gives its second value) from which the ramp counts as open, for unloading: the lowest open position in flight |
+| `RampDownAngle` | `float` | 0 | Ramp bone angle (degrees) from which the ramp counts as down on the ground, for loading; further from the closed position than RampOpenAngle |
+| `LoadingPos` | `vector` |  | Point behind the ramp, model space, where cargo is looked for and unloaded to |
+| `MaxLoadDist` | `float` | 5.0 | Cargo within this distance of LoadingPos can be loaded, metres |
 
 <details><summary>Script functions</summary>
 
 - `void UpdateRampBoneAngle()`
-- `bool IsRampOpen()`
-- `bool IsRampGrounded()`
+- `bool IsRampOpen()`: Open far enough to unload
+- `bool IsRampGrounded()`: Down on the ground: cargo can be loaded, and unloaded cargo is set down behind the ramp
 - `bool QueryCallback(IEntity e)`
 - `IEntity GetBestTarget()`
 - `void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)`
-- `R3D_LoadableCargoSlot GetCargoSlot()`: The cargo slot (found once)
-- `IEntity GetCurrentCargo()`: What is in the cargo slot now. Read from the slot itself, not remembered by this action, so every machine (and a player who joins later) sees the same thing as the server.
+- `R3D_LoadableCargoSlot GetCargoSlot()`: The cargo slot, or null
+- `IEntity GetCurrentCargo()`: What is loaded now, the same on every machine (R3D_AircraftCargoComponent)
 - `void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)`: Runs on the server. The vehicle to load is chosen here, from where things are on the server: the target the player's menu showed only exists on the player's machine.
 - `bool GetActionNameScript(out string outName)`: Menu text only (the player's machine); the vehicle shown here is chosen again on the server
 - `bool CanBePerformedScript(IEntity user)`

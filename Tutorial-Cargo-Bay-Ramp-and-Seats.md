@@ -46,9 +46,11 @@ List the action in every context that should work the ramp: the C-130 has it for
 
 The aircraft holds one load in a slot of its `SlotManagerComponent` of type **`R3D_LoadableCargoSlot`** (C-130: `MainCargo`, offset 0 1.23 0, `DisablePhysicsInteraction 1`).
 
-`R3D_LoadAircraftCargoAction` loads the nearest vehicle, or anything with an `R3D_LoadableCargoComponent` (such as Core's 463L pallet), found within `MaxLoadDist` of `LoadingPos` (C-130: 0 0.5 −14, behind the ramp). Loading needs the ramp **down** on the ground; unloading needs it open (down or level). C-130 settings: `RampBoneName v_ramp_main`, `Duration 5`, in the `JumpmasterActions` context.
+Add **`R3D_AircraftCargoComponent`** to the aircraft too (no settings). Putting an entity in a slot only happens on the machine that does it, so the server loads and releases through this component and it passes the load to every machine, players who join later included. Without it the load action is off (an error in the log says so). In your own code, read the load with `R3D_AircraftCargoComponent.Find(aircraft).GetCargo()` and change it on the server only, with `SetCargo` and `ReleaseCargo`, never with the slot's `AttachEntity` / `DetachEntity`.
 
-> **Known limit:** the action decides whether the ramp is down or open from the ramp bone's angle, and the angles are the C-130's (down above −23°, open above −38°). Another aircraft's ramp needs those made into settings first.
+`R3D_LoadAircraftCargoAction` loads the nearest vehicle, or anything with an `R3D_LoadableCargoComponent` (such as Core's 463L pallet), found within `MaxLoadDist` of `LoadingPos` (C-130: 0 0.5 −14, behind the ramp). Loading needs the ramp **down** on the ground; unloading needs it open (down or level). C-130 settings: `RampBoneName v_ramp_main`, `RampOpenAngle -16`, `RampDownAngle -5`, `Duration 5`, in the `JumpmasterActions` context.
+
+The action tells where the ramp is from the ramp bone, which follows the animation. Set the two angles to your ramp's bone angle (the second value of `Math3D.MatrixToAngles` of the bone matrix): `RampDownAngle` where it counts as down on the ground, for loading, and `RampOpenAngle` where it counts as open, for unloading. The C-130's bone reads −35° closed, −15° level and 0° fully down. With no `RampBoneName` the action works whatever the ramp does.
 
 Make your own loadable object (a crate, a pallet): give it physics (a rigid body with a mass) and add `R3D_LoadableCargoComponent` with a display name. Loaded cargo counts toward the aircraft's weight with `R3D_AircraftMassComponent`, and can be airdropped ([[Tutorial: Paratroops and Airdrop|Tutorial-Paratroops-and-Airdrop]]).
 

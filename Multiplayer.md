@@ -18,7 +18,7 @@ R3D aircraft work the same in single player and on a dedicated server. This page
 | Weight | every machine, from replicated state (supplies, fuel, cargo, seats) | nothing extra is sent |
 | HUD, MFDs, prop blur, pilot hand animation | **each player's own machine**, from replicated state | not replicated; nothing runs on a dedicated server |
 | Terrain warnings and automatic fly-up | each machine with a player aboard, and the machine that **simulates** the aircraft (the fly-up flies there, which can be the server) | warning signals are local, not replicated |
-| Paratroop jumps, airdrops, cargo loading | the **server** | the server spawns or moves the entities |
+| Paratroop jumps, airdrops, cargo loading | the **server** | the server spawns or moves the entities; what is in the cargo slot reaches every machine through `R3D_AircraftCargoComponent` (a slot attachment alone stays on the machine that made it) |
 
 ## Rules for your own code
 
