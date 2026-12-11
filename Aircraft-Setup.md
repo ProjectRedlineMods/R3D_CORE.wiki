@@ -130,7 +130,7 @@ Soldiers can stand and walk in a moving aircraft's cargo bay. Core switches this
 | Collider | Use |
 | --- | --- |
 | `UBX_Vehicle_Hull_Floor` | the cargo floor |
-| `UCX_Ramp_Main`, `UCX_Ramp_Rear`, `UCX_RampPart`, `UCX_IT_Ramp` | ramp parts |
+| `UBX_Ramp_Main`, `UCX_Ramp_Main`, `UCX_Ramp_Rear`, `UCX_RampPart`, `UCX_IT_Ramp` | ramp parts |
 | `UCX_Ramp_Level`, `UCX_Ramp_Closed`, `UCX_RampRear_Closed` | the ramp in its level and closed positions |
 
 You need only the names your model has. The limits (how hard the aircraft can accelerate or tilt before someone is thrown off) are in Core's `Configs/CharacterLinking/R3D_AircraftCargo.conf`.

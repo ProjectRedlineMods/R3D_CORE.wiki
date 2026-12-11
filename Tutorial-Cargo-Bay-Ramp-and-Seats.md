@@ -11,14 +11,14 @@ Soldiers can stand, walk and ride in the hold of a moving aircraft without slidi
 | Collider | Use |
 | --- | --- |
 | `UBX_Vehicle_Hull_Floor` | the cargo floor |
-| `UCX_Ramp_Main`, `UCX_Ramp_Rear`, `UCX_RampPart`, `UCX_IT_Ramp` | ramp parts |
+| `UBX_Ramp_Main`, `UCX_Ramp_Main`, `UCX_Ramp_Rear`, `UCX_RampPart`, `UCX_IT_Ramp` | ramp parts |
 | `UCX_Ramp_Level`, `UCX_Ramp_Closed`, `UCX_RampRear_Closed` | the ramp in its level and closed positions |
 
 Nothing to add to your prefab, and **don't override `Character_Base`** to do it yourself: overrides from several aircraft mods would switch each other off. The limits (how hard the aircraft may accelerate or tilt before someone is thrown) are Core's `Configs/CharacterLinking/R3D_AircraftCargo.conf`.
 
 Tips for a walkable bay:
 
-- Keep the floor and ramp colliders thin and flat. A thick, blunt convex ramp stops soldiers at its toe: a thin box (about 8 cm) running a little past the ramp end works. Give it one of the names above (e.g. `UCX_Ramp_Main`); a collider with any other name is not linked.
+- Keep the floor and ramp colliders thin and flat. A thick, blunt convex ramp stops soldiers at its toe: a thin box (about 8 cm) running a little past the ramp end works. Give it one of the names above (the C-130's is the box `UBX_Ramp_Main`); other names don't get Core's aircraft limits, and soldiers on them can slide out of a moving aircraft.
 - Moving parts (ramp, doors) need their colliders **bone-parented**, and the anim nodes that move them tagged `TagItemUpdateColliders`, so the collider moves with the part. A closed door at head height blocks people even when you can't see it.
 
 ## Standing up from a seat
