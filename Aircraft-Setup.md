@@ -122,6 +122,7 @@ Pilot hands and feet on the yoke and pedals: `R3D_CockpitControlsAnimComponent`.
 | AI or mission flying | `R3D_AutopilotComponent` | [[Tutorial: Scripting the Autopilot|Tutorial-Scripting-the-Autopilot]] |
 | Ditching in the sea | `R3D_AircraftDitchingComponent` | [[Reference: Aircraft Systems|Reference-Aircraft-Systems]] |
 | Tyre smoke and screech on touchdown | `R3D_TouchdownEffectsComponent` | [[Reference: Aircraft Systems|Reference-Aircraft-Systems]] |
+| No hitch when the aircraft first appears | a `modded class R3D_Preload` in your mod (a script, not a component) | [Preloading](#preloading-no-hitch-when-the-aircraft-first-appears) below |
 
 ### Walking inside the aircraft
 
@@ -134,6 +135,29 @@ Soldiers can stand and walk in a moving aircraft's cargo bay. Core switches this
 | `UCX_Ramp_Level`, `UCX_Ramp_Closed`, `UCX_RampRear_Closed` | the ramp in its level and closed positions |
 
 You need only the names your model has. The limits (how hard the aircraft can accelerate or tilt before someone is thrown off) are in Core's `Configs/CharacterLinking/R3D_AircraftCargo.conf`.
+
+### Preloading (no hitch when the aircraft first appears)
+
+The first time a game creates your aircraft, the engine loads all its meshes, textures and materials in one frame. For the C-130 that froze a player's game for about 100 ms the moment the first one streamed in. Every later one costs a few milliseconds, because the engine keeps them loaded.
+
+Core's `R3D_Preload` moves that cost to the loading screen. When the game starts, on clients and servers alike, it creates each registered prefab once and deletes it the next frame. The copy is high above the map, hidden, with physics off, and is never sent to other players. Register your aircraft in a script of your own mod:
+
+```c
+modded class R3D_Preload
+{
+	override void CollectPrefabs(notnull array<ResourceName> prefabs)
+	{
+		super.CollectPrefabs(prefabs);
+		prefabs.Insert("{9BF2099EE33D7D15}Prefabs/Vehicles/FixedWing/R3D_C130/R3D_C130.et");	// your aircraft's prefab
+	}
+}
+```
+
+- **Always call `super`.** Every mod adds to the same list, so several aircraft mods preload together.
+- **Register the base prefab only**, not each paint variant: the variants share its meshes. Each prefab you add stays in memory for the whole session.
+- Core already registers its parachutes and the 463L pallet.
+
+With the C-130 registered, the worst frame when it streams in to a player dropped from 94–103 ms to 22 ms. The empty game's worst frame is 35 ms.
 
 ## 7. Check it
 

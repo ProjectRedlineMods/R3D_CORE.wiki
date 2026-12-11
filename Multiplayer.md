@@ -31,6 +31,10 @@ R3D aircraft work the same in single player and on a dedicated server. This page
 
 The server only sends each client the entities near that player. An aircraft flown by the server (AI, autopilot) can move far from where its passengers' cameras were, and would stream out of their game, taking their seat with it. Core keeps an aircraft **always streamed to every player seated in it** (`NwkPlaneMovementComponent`), and lets go when they leave.
 
+Streaming follows where the server's replication scheduler thinks an entity is. The engine updates that position itself only for its own movement components. Core's flight model is a script component, so on the server `NwkPlaneMovementComponent` reports every 20 m the aircraft moves (`RplComponent.ForceNodeMovement`). Without that report, a flying aircraft stayed "at" its spawn point, and players on the ground never saw it pass. An aircraft streams in to a player about 1.1 km away and out again about 1.1 km past.
+
+The first aircraft to stream in to a player loads its meshes and materials in one frame. Register yours with `R3D_Preload` so this happens on the loading screen instead; see [[Aircraft Setup: Preloading|Aircraft-Setup#preloading-no-hitch-when-the-aircraft-first-appears]].
+
 ## Testing
 
 Test on a local dedicated server with a client on the same PC:
