@@ -59,7 +59,7 @@ Lowers or raises a part's folding seats (R3D_FoldingSeatComponent with the same 
 
 ## R3D_PoseColliderComponent
 
-`class R3D_PoseColliderComponent` : `ScriptComponent` · [scripts/Game/Vehicles/R3D_PoseColliderComponent.c:33](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Vehicles/R3D_PoseColliderComponent.c#L33)
+`class R3D_PoseColliderComponent` : `ScriptGameComponent` · [scripts/Game/Vehicles/R3D_PoseColliderComponent.c:33](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Vehicles/R3D_PoseColliderComponent.c#L33)
 
 A collider inside the vehicle's own model stays in the pose it was modelled in: it does not follow animated bones. For a part that moves (a cargo ramp modelled down) such a collider is only right while the part is in that pose; anywhere else it is an invisible obstacle (a lowered-ramp collider dragging on the runway with the ramp closed). This component removes each listed collider from all collision while its signal is away from the modelled pose and restores the model's own layers when the part returns to it. Runs on every machine from the replicated signals, so the server simulation and the clients agree.
 
@@ -88,7 +88,7 @@ A collider inside the vehicle's own model stays in the pose it was modelled in: 
 
 ## R3D_SignalPortalComponent
 
-`class R3D_SignalPortalComponent` : `ScriptComponent` · [scripts/Game/Vehicles/R3D_SignalPortalComponent.c:39](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Vehicles/R3D_SignalPortalComponent.c#L39)
+`class R3D_SignalPortalComponent` : `ScriptGameComponent` · [scripts/Game/Vehicles/R3D_SignalPortalComponent.c:39](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Vehicles/R3D_SignalPortalComponent.c#L39)
 
 Compartment doors drive their portals through AnimVehicleLightPortal; parts moved by plain signals (a cargo ramp, a tail door) do not. This component maps those signals onto the portal opening of the vehicle's VehicleLightPortalComponent, so light and sound pass while the part is open. Visual and audio only: runs on every machine from the replicated signals and does nothing on a dedicated server.
 

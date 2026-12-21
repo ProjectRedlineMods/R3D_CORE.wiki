@@ -3,7 +3,9 @@
 R3D Core is the base mod of Project Redline. It holds the shared code and base data that the R3D aircraft (the C-130, the A-10 and others) and other community mods build on:
 
 - **the ADM flight model:** wings, control surfaces, engines, landing gear;
-- **aircraft systems:** autopilot, weight, ditching, touchdown effects;
+- **aircraft systems:** autopilot, weight and balance, ditching, touchdown effects, g limit;
+- **aircraft equipment:** ejection seats, windshield rain and wipers, exhaust heat haze, the pilot's weight panel;
+- **air operations:** supply flights, VF-17 air drops, World Editor air missions, airfield data for AI taxi;
 - **cockpit displays:** HUD, MFDs, terrain warnings;
 - **paratroops, parachutes and airdrop;**
 - **cargo, ramps and seats.**
@@ -13,6 +15,14 @@ Several R3D aircraft mods can be loaded at the same time. Core stays generic: no
 ## Start here
 
 - **[[Aircraft Setup|Aircraft-Setup]]**: build a fixed-wing aircraft on R3D Core, from the model to a test flight.
+- **[[R3D Aircraft|R3D-Aircraft]]**: the C-130J, An-12B, A-10 and Su-25 mods and what each has.
+- **[[Changelog|Changelog]]**: what changed, by pull request.
+
+## Guides
+
+- [[Flight Model Options|Guide-Flight-Model-Options]]: opt-in thrust lapse, propellers, ground effect, inertia, load balance and autopilot settings
+- [[Aircraft Equipment|Guide-Aircraft-Equipment]]: ejection seats, parachute cut-away, rain and wipers, heat haze, weight panel, g limit
+- [[Air Operations|Guide-Air-Operations]]: airfields, supply flights, VF-17 air drops, air missions and server settings
 
 ## Tutorials
 
@@ -32,6 +42,7 @@ Several R3D aircraft mods can be loaded at the same time. Core stays generic: no
   - [[Cockpit Displays|Reference-Cockpit-Displays]]
   - [[Paratroops and Cargo|Reference-Paratroops-and-Cargo]]
   - [[Vehicle Parts and Actions|Reference-Vehicle-Parts-and-Actions]]
+  - [[Air Operations|Reference-Air-Operations]]
   - [[Weapons and Sensors|Reference-Weapons-and-Sensors]] (work in progress)
 
 ## Credits

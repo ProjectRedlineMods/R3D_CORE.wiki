@@ -73,6 +73,14 @@ Core adds the input context **`R3D_AirplaneContext`** (in `Configs/System/chimer
 | `R3D_AirplaneTrimReset` | trim back to neutral |
 | `R3D_AirplaneAdjustFOV` | cockpit zoom |
 | `R3D_WeaponLock`, `R3D_WeaponRelease` | weapons (work in progress) |
-| `VehicleFire` | guns (vanilla action) |
+| `R3D_VehicleFire` | guns (mouse left button, gamepad right shoulder). Core's own action since PR 76: vanilla Reforger 1.9 no longer defines `VehicleFire`. The sound signals `VehicleFire` / `VehicleFireReleased` keep their names |
+| `R3D_AirplaneEject` | ejection seat: hold Backspace (filter preset `eject`), on aircraft with `R3D_EjectionSeatComponent` |
+| `R3D_SeekerSlewX`, `R3D_SeekerSlewY`, `R3D_SeekerCage` | move and cage a TV seeker (`R3D_TVSeekerComponent`); cage is numpad 5 |
+
+Core also adds the context **`R3D_ParachuteContext`**, active while a player hangs under a canopy:
+
+| Action | Does |
+| --- | --- |
+| `R3D_ParachuteCutAway` | cut away from the canopy (Backspace, gamepad Y, filter preset `cutaway`) |
 
 Players rebind them in the game's controls settings.

@@ -48,7 +48,7 @@ Components to add or change (the C-130 has all of them):
 | `ADM_AirplaneInput` | top level | Reads the pilot's controls (the `R3D_AirplaneContext` input context Core adds). |
 | `ADM_FixedWingSimulation` | top level | Wings, control surfaces, drag, landing gear. See [3](#3-flight-model). |
 | `ADM_EngineComponent` | top level, one per engine | Thrust, RPM, propeller pitch, reverse, fuel, damage. See [4](#4-engines). |
-| `NwkPlaneMovementComponent` | top level | Multiplayer movement sync for the aircraft, `Enabled 1`. Set the inherited `NwkCarMovementComponent` to `Enabled 0`. |
+| `R3D_NwkPlaneMovementComponent` | top level | Multiplayer movement sync for the aircraft, `Enabled 1`. Set the inherited `NwkCarMovementComponent` to `Enabled 0`. |
 | `RigidBody` | top level | `Mass` is the **empty** weight. Put `CenterOfMass` at about a quarter of the wing chord: too far forward and it can't rotate on take-off. |
 | `SCR_FuelManagerComponent` | top level | Fuel tanks; engines burn from them if you set fuel burn. |
 | `SignalsManagerComponent` | inherited | Carries every signal R3D sets. |
@@ -122,6 +122,14 @@ Pilot hands and feet on the yoke and pedals: `R3D_CockpitControlsAnimComponent`.
 | AI or mission flying | `R3D_AutopilotComponent` | [[Tutorial: Scripting the Autopilot|Tutorial-Scripting-the-Autopilot]] |
 | Ditching in the sea | `R3D_AircraftDitchingComponent` | [[Reference: Aircraft Systems|Reference-Aircraft-Systems]] |
 | Tyre smoke and screech on touchdown | `R3D_TouchdownEffectsComponent` | [[Reference: Aircraft Systems|Reference-Aircraft-Systems]] |
+| Ejection seats, parachute cut-away | `R3D_EjectionSeatComponent`, `R3D_EjectAction` | [[Aircraft Equipment|Guide-Aircraft-Equipment#ejection-seats]] |
+| Rain on the windscreen, wipers | `R3D_WindshieldRainComponent`, `R3D_WiperModeAction` | [[Aircraft Equipment|Guide-Aircraft-Equipment#windshield-rain-and-wipers]] |
+| Exhaust heat haze | `R3D_ExhaustHeatComponent` | [[Aircraft Equipment|Guide-Aircraft-Equipment#exhaust-heat-haze]] |
+| Pilot's weight panel with takeoff limits per airfield | `R3D_WeightCounterComponent` | [[Aircraft Equipment|Guide-Aircraft-Equipment#weight-counter-panel]] |
+| g limit with warning and damage | `R3D_AircraftOverstressComponent` | [[Aircraft Equipment|Guide-Aircraft-Equipment#g-limit-overstress]] |
+| Weapon racks with more than 8 slots in multiplayer | `R3D_RackSlotSyncComponent` | [[Aircraft Equipment|Guide-Aircraft-Equipment#weapon-rack-slots-in-multiplayer]] |
+| Supply flights, air drops, World Editor air missions | an `R3D_AirResupplyAircraft` catalog entry | [[Air Operations|Guide-Air-Operations]] |
+| More detailed flight model (thrust lapse, propellers, ground effect, inertia, load balance) | opt-in settings on existing components | [[Flight Model Options|Guide-Flight-Model-Options]] |
 | No hitch when the aircraft first appears | a `modded class R3D_Preload` in your mod (a script, not a component) | [Preloading](#preloading-no-hitch-when-the-aircraft-first-appears) below |
 
 ### Walking inside the aircraft

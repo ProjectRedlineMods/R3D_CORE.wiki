@@ -18,12 +18,25 @@ PAGES = [
     ('Reference-Flight-Model', 'Flight model (ADM)',
      'The aerodynamics: wings, control surfaces, engines, landing gear, the controller and pilot input, and the '
      'multiplayer movement sync. Every R3D aircraft has these. See [[Aircraft Setup|Aircraft-Setup]] for how they fit together.',
-     [r'^ADM_(?!Missile)', r'^NwkPlaneMovement']),
+     [r'^ADM_(?!Missile)', r'^NwkPlaneMovement', r'^R3D_NwkPlaneMovement', r'^R3D_AircraftFrame', r'^R3D_AircraftOverstress',
+      r'^R3D_Physics', r'^R3D_Math']),
     ('Reference-Aircraft-Systems', 'Aircraft systems',
      'Optional components that add to the flight model: autopilot, weight, ditching, touchdown effects, '
-     'propeller blur, cockpit control animation, engine effects and light interlocks.',
+     'propeller blur, cockpit control animation, engine effects and exhaust heat haze, light interlocks, the weight '
+     'counter panel and store weights, ejection seats, windshield rain and wipers, and preloading.',
      [r'^R3D_Autopilot', r'^R3D_AircraftMass', r'^R3D_AircraftDitching', r'^R3D_Touchdown', r'^R3D_PropBlur',
-      r'^R3D_CockpitControl', r'^R3D_EffectParticleAircraftEngine', r'^R3D_LightInterlock']),
+      r'^R3D_CockpitControl', r'^R3D_EffectParticleAircraftEngine', r'^R3D_LightInterlock',
+      r'^R3D_ExhaustHeat', r'^R3D_HeatHaze', r'^R3D_WeightCounter', r'^R3D_TakeoffWeightLimit', r'^R3D_StoreWeight',
+      r'^R3D_Eject', r'^R3D_CanopyLaunch', r'^R3D_Rain', r'^R3D_Windshield', r'^R3D_WiperMode', r'^R3D_Preload',
+      r'^R3D_SrvOptions', r'^R3D_AircraftPresentation']),
+    ('Reference-Air-Operations', 'Air operations',
+     'AI-flown air missions built in the World Editor (waypoints and actions such as take-off, orbit, paradrop, '
+     'attack and landing), airfield and runway data for AI taxi, the VF-17 panel air drop requests and the '
+     'resupply flights. See [[Air Missions, Air Drops and Resupply|Guide-Air-Operations]].',
+     [r'^R3D_AirAction', r'^R3D_AirWaypoint', r'^R3D_AirMission', r'^R3D_ScenarioFrameworkActionStartAirMission',
+      r'^R3D_AirDrop', r'^R3D_RequestAirDrop', r'^R3D_VF17', r'^R3D_LayOutVF17', r'^R3D_AirResupply',
+      r'^R3D_Airfield', r'^R3D_AircraftLandingProfile', r'^R3D_CargoOffload', r'^R3D_GunSolution',
+      r'^R3D_GunImpactTracker', r'^R3D_NoBoarding']),
     ('Reference-Cockpit-Displays', 'Cockpit displays',
      'Multi-function displays (MFD), head-up displays (HUD), the terrain warning system and the flight data they '
      'show. See [[Tutorial: Cockpit Displays|Tutorial-Cockpit-Displays]].',
@@ -32,7 +45,7 @@ PAGES = [
     ('Reference-Paratroops-and-Cargo', 'Paratroops, parachutes and cargo',
      'Paratroop doors and jump lights, the loadmaster, parachutes, cargo loading and airdrop, and the cargo ramp. '
      'See [[Tutorial: Paratroops and Airdrop|Tutorial-Paratroops-and-Airdrop]].',
-     [r'^R3D_Paratroop', r'^R3D_Parachute', r'^R3D_JumpLight', r'^R3D_JumpMode', r'^R3D_AirdropCargo', r'^ZEL_',
+     [r'^R3D_Paratroop', r'^R3D_Parachute', r'^R3D_JumpLight', r'^R3D_JumpMode', r'^R3D_AirdropCargo', r'^ZEL_', r'^R3D_CutAway',
       r'^R3D_LoadableCargo', r'^R3D_LoadAircraftCargo', r'^R3D_AircraftCargo', r'^R3D_RampState', r'^R3D_ToggleAircraftRamp']),
     ('Reference-Vehicle-Parts-and-Actions', 'Vehicle parts and actions',
      'Seats, portals, colliders and the cockpit actions (engines, APU, power, gear, autostart).',
@@ -43,7 +56,9 @@ PAGES = [
      '**Work in progress.** Rocket and missile flight, guidance, stores release, radar and thermal sensors. Some of '
      'these are prototypes (see the notes per class); check them before building on them.',
      [r'^R3D_Missile', r'^R3D_NEWMissile', r'^ADM_MissileAerodynamic', r'^R3D_RocketMove', r'^R3D_StoresFire',
-      r'^R3D_Radar', r'^R3D_Thermal', r'^R3D_WeaponRecoil', r'^R3D_LoopedGunSound', r'^R3D_SetExplosionLive']),
+      r'^R3D_Radar', r'^R3D_Thermal', r'^R3D_WeaponRecoil', r'^R3D_LoopedGunSound', r'^R3D_SetExplosionLive',
+      r'^R3D_RackSlotSync', r'^R3D_MagazineWell', r'^R3D_EjectorInterface', r'^R3D_Guidance', r'^R3D_GuidedMissile',
+      r'^R3D_LaserDesignator', r'^R3D_TVSeeker', r'^R3D_SeekerScreen']),
 ]
 
 # Descriptions for settings whose [Attribute] in Core has none yet. Better: add the desc to the code, then drop the

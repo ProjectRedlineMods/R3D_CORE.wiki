@@ -4,19 +4,21 @@ Multi-function displays (MFD), head-up displays (HUD), the terrain warning syste
 
 _Generated from the code by `tools/make_reference.py`: edit the comments and `[Attribute]` descriptions in Core, then re-run it, rather than editing this page._
 
-**On this page:** [R3D_AircraftFlightData](#r3d_aircraftflightdata), [R3D_FlightText](#r3d_flighttext), [R3D_MFDBrightnessAction](#r3d_mfdbrightnessaction), [R3D_MFDLine](#r3d_mfdline), [R3D_MFDGauge](#r3d_mfdgauge), [R3D_MFDPage](#r3d_mfdpage), [R3D_MFDScreen](#r3d_mfdscreen), [R3D_MFDComponent](#r3d_mfdcomponent), [R3D_SignalToggleAction](#r3d_signaltoggleaction), [R3D_TerrainAwarenessComponent](#r3d_terrainawarenesscomponent), [R3D_HUDUnit](#r3d_hudunit), [R3D_HUDComponent](#r3d_hudcomponent), [R3D_HUDDraw](#r3d_huddraw), [R3D_HUDSymbol](#r3d_hudsymbol), [R3D_HUDBoresight](#r3d_hudboresight), [R3D_HUDHorizon](#r3d_hudhorizon), [R3D_HUDPitchLadder](#r3d_hudpitchladder), [R3D_HUDFlightPath](#r3d_hudflightpath), [R3D_HUDHeadingTape](#r3d_hudheadingtape), [R3D_HUDDial](#r3d_huddial), [R3D_HUDVerticalSpeedArc](#r3d_hudverticalspeedarc), [R3D_HUDReadout](#r3d_hudreadout), [R3D_HUDTerrainWarning](#r3d_hudterrainwarning), [R3D_HUDWind](#r3d_hudwind)
+**On this page:** [R3D_AircraftFlightData](#r3d_aircraftflightdata), [R3D_FlightText](#r3d_flighttext), [R3D_MFDBrightnessAction](#r3d_mfdbrightnessaction), [R3D_MFDLine](#r3d_mfdline), [R3D_MFDGauge](#r3d_mfdgauge), [R3D_MFDPage](#r3d_mfdpage), [R3D_MFDScreen](#r3d_mfdscreen), [R3D_MFDComponent](#r3d_mfdcomponent), [R3D_SignalToggleAction](#r3d_signaltoggleaction), [R3D_TerrainAwarenessComponent](#r3d_terrainawarenesscomponent), [R3D_HUDUnit](#r3d_hudunit), [R3D_HUDComponent](#r3d_hudcomponent), [R3D_HUDDraw](#r3d_huddraw), [R3D_HUDGunPipper](#r3d_hudgunpipper), [R3D_HUDAccelCaret](#r3d_hudaccelcaret), [R3D_HUDClimbArc](#r3d_hudclimbarc), [R3D_HUDPitchSpine](#r3d_hudpitchspine), [R3D_HUDVerticalScale](#r3d_hudverticalscale), [R3D_HUDAltitudeM](#r3d_hudaltitudem), [R3D_HUDLaserMark](#r3d_hudlasermark), [R3D_HUDSymbol](#r3d_hudsymbol), [R3D_HUDBoresight](#r3d_hudboresight), [R3D_HUDHorizon](#r3d_hudhorizon), [R3D_HUDPitchLadder](#r3d_hudpitchladder), [R3D_HUDFlightPath](#r3d_hudflightpath), [R3D_HUDHeadingTape](#r3d_hudheadingtape), [R3D_HUDDial](#r3d_huddial), [R3D_HUDVerticalSpeedArc](#r3d_hudverticalspeedarc), [R3D_HUDReadout](#r3d_hudreadout), [R3D_HUDTerrainWarning](#r3d_hudterrainwarning), [R3D_HUDWind](#r3d_hudwind)
 
 ## R3D_AircraftFlightData
 
-`class R3D_AircraftFlightData` · [scripts/Game/Cockpit/R3D_AircraftFlightData.c:12](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/R3D_AircraftFlightData.c#L12)
+`class R3D_AircraftFlightData` · [scripts/Game/Cockpit/R3D_AircraftFlightData.c:15](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/R3D_AircraftFlightData.c#L15)
 
-Live flight data of an ADM aircraft for cockpit displays (MFD screens, HUD): speeds, altitudes, attitude, flight path, g, engines and signals, as numbers or as text fields. Text may hold fields in braces, filled by Fill(): {TIME} hh:mm:ss  {IAS} {GS} kt  {ALT} {RALT} ft  {VS} ft/min  {HDG} 000-359  {PITCH} {ROLL} deg  {G} load factor {RPMn} % of max RPM  {NPn} prop RPM  {BLADEn} blade angle deg  {LOADn} prop load %  {ENGn} RUN/OFF  (n = engine 1..) {GEAR} DOWN/UP  {FLAPS} flap deflection deg  {PWR} {APU} ON/OFF  {SIG_Name} any vehicle signal {TAWS} terrain warning text (PULL UP, TERRAIN, SINK RATE, FLY UP or empty; R3D_TerrainAwarenessComponent) {RALT} uses the terrain awareness system's down ray when the aircraft has one A field takes a decimal count after a colon, e.g. {VS:1}. A tape label rounds down to a step and adds an offset, e.g. {IAS@10+20} (IAS 137: 150) or {ALT@100-200}. Call Update() once a frame for the values that need history (G).
+Live flight data of an ADM aircraft for cockpit displays (MFD screens, HUD): speeds, altitudes, attitude, flight path, g, engines and signals, as numbers or as text fields. Text may hold fields in braces, filled by Fill(): {TIME} hh:mm:ss  {IAS} {GS} kt  {ALT} {RALT} ft  {VS} ft/min  {HDG} 000-359  {PITCH} {ROLL} deg  {G} load factor {RPMn} % of max RPM  {NPn} prop RPM  {BLADEn} blade angle deg  {LOADn} prop load %  {ENGn} RUN/OFF  (n = engine 1..) {GEAR} DOWN/UP  {FLAPS} flap deflection deg  {PWR} {APU} ON/OFF  {SIG_Name} any vehicle signal {KMH} km/h  {ALTM} {RALTM} m  {VSMS} m/s  {ACC} acceleration along the nose, m/s2 {AIMRNG} m  {AIMRNG_KM} km  {AIMRNG_HM} hundreds of metres: range to the gun pipper's impact point (R3D_HUDGunPipper; no value while it has none) {TAWS} terrain warning text (PULL UP, TERRAIN, SINK RATE, FLY UP or empty; R3D_TerrainAwarenessComponent) {RALT} uses the terrain awareness system's down ray when the aircraft has one A field takes a decimal count after a colon, e.g. {VS:1}. A tape label rounds down to a step and adds an offset, e.g. {IAS@10+20} (IAS 137: 150) or {ALT@100-200}. Call Update() once a frame for the values that need history (G).
 
 <details><summary>Script functions</summary>
 
 - `void R3D_AircraftFlightData(notnull IEntity owner)`
 - `void Update(float timeSlice)`: Updates the values that need history; call once a frame
+- `void ResetHistory()`: Call when Update() resumes after a pause: the velocity kept from before the pause would otherwise be read as one frame's change (a spike in G and acceleration)
 - `vector GetVelocity()`: World velocity, m/s
+- `void SetAimRange(float metres)`: Range to the gun pipper's impact point, metres (R3D_HUDGunPipper sets it each frame; -1: none)
 - `float GetG()`: Load factor, g (1 in level flight)
 - `SignalsManagerComponent GetSignals()`
 - `ADM_AirplaneControllerComponent GetController()`
@@ -36,7 +38,7 @@ Live flight data of an ADM aircraft for cockpit displays (MFD screens, HUD): spe
 
 ## R3D_FlightText
 
-`class R3D_FlightText` · [scripts/Game/Cockpit/R3D_AircraftFlightData.c:353](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/R3D_AircraftFlightData.c#L353)
+`class R3D_FlightText` · [scripts/Game/Cockpit/R3D_AircraftFlightData.c:398](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/R3D_AircraftFlightData.c#L398)
 
 A display text split into its literal parts and its {fields} once (see R3D_AircraftFlightData), so filling it with live values does no parsing: R3D_AircraftFlightData.FillParsed. A leading "!" marks a blinking line.
 
@@ -126,7 +128,7 @@ One MFD screen: a cockpit part in a slot whose material draws a render target ($
 
 ## R3D_MFDComponent
 
-`class R3D_MFDComponent` : `ScriptComponent` · [scripts/Game/Cockpit/R3D_MFDComponent.c:124](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/R3D_MFDComponent.c#L124)
+`class R3D_MFDComponent` : `R3D_AircraftFrameComponent` · [scripts/Game/Cockpit/R3D_MFDComponent.c:125](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/R3D_MFDComponent.c#L125)
 
 Draws a UI layout onto each MFD screen part of the aircraft (screen material BCRMap "$rendertarget") and keeps its text current from the aircraft's flight data, engines and signals. Visual only: nothing runs on a dedicated server. Screens draw while the aircraft has electrical power (signal AircraftIsPowerOn) and the camera is within m_fDrawDistance of the screens (RTTextureWidget.SetRenderTarget / RemoveRenderTarget); with power off they show black. Each screen's text updates m_fUpdateRate times a second, the screens staggered so that no one frame refills them all.
 
@@ -183,6 +185,8 @@ Terrain awareness and warning system (TAWS) with an automatic ground collision a
 | `m_fMaxRange` | `float` | 6000 | Longest forward ray length, metres |
 | `m_fDownRange` | `float` | 3000 | Down ray length (radar altimeter range), metres |
 | `m_aRayElevations` | `array<float>` |  | Forward ray angles above (+) and below (-) the horizon, degrees (empty: 15 8 3 0 -2 -4 -7 -11 -16 -24 -35 -50) |
+| `m_iSweepRays` | `int` | 4 | Rays swept per update: the rays close to the flight path are cast on every update, the rest of the fan (higher, lower, the sides) this many at a time in turn, their last hits kept for m_fHitKeepTime. 0: every ray on every update |
+| `m_fHitKeepTime` | `float` | 1.2 | Seconds a swept ray's last hit is kept (the terrain stays where it was found) |
 | `m_fSideAzimuth` | `float` | 12 | Side rays: degrees either side of the ground track (0: none) |
 | `m_aSideElevations` | `array<float>` |  | Side ray angles above (+) and below (-) the horizon, degrees (empty: 3 0 -4 -11 -24) |
 | `m_fClearance` | `float` | 45 | Clearance the escape manoeuvre must keep over the ground (PULL UP below it) and the flight path must keep (TERRAIN), metres |
@@ -199,6 +203,7 @@ Terrain awareness and warning system (TAWS) with an automatic ground collision a
 | `m_iRollRightSign` | `int` | 1 | Aileron input that rolls right: 1 or -1 |
 | `m_fTakeoffInhibit` | `float` | 10 | No automatic fly-up for this long after leaving the ground, seconds |
 | `m_fFlyUpGain` | `float` | 0.5 | Fly-up: elevator per g of load factor error |
+| `m_fFlyUpStallMargin` | `float` | 3 | Fly-up: angle of attack margin to the stall, degrees, under which the pull eases (none: a push) |
 | `m_sWarningSound` | `string` |  | SoundComponent event played (repeatedly) for the PULL UP warning and the fly-up; empty for none |
 | `m_sCautionSound` | `string` |  | SoundComponent event played (repeatedly) for the TERRAIN and SINK RATE cautions; empty for none |
 | `m_fSoundRepeat` | `float` | 1.5 | Seconds between repeats of the warning or caution sound |
@@ -263,10 +268,12 @@ Head-up displays of an ADM aircraft. A HUD shows to the local player when their 
 <details><summary>Script functions</summary>
 
 - `void SetDebug(bool ignorePower, bool outline)`: Draws without power and outlines the visible window, for tests and setting up a combiner
+- `R3D_HUDSymbol FindSymbol(typename type)`: First symbol of a type (null when none), for tests: e.g. the gun pipper's computed impact
 - `R3D_HUDUnit GetActiveUnit()`: Unit shown now (null when none), for tests
 - `string DebugState()`: One line about the HUD state (for tests and debugging)
 - `bool ProjectForTest(vector dir, out vector p)`: Screen position (canvas units) of a world direction as the HUD projects it, for tests
 - `bool InsideForTest(vector p)`: True when a screen point (canvas units) is inside the visible window, for tests
+- `void UpdateHUD(float timeSlice)`: R3D_AircraftPresentationSystem, once a frame after the cameras
 - `bool GetGlassPose(R3D_HUDUnit u, IEntity owner, out vector rot[4])`: Turn of the unit's glass bone from deployed (model space rotation, columns = turned model axes) and its pivot; false when the unit has no glass bone or the bone is not found
 - `float GlassAngle(vector rot[4])`: Degrees the glass is turned from deployed (rotation matrix angle)
 - `bool IsStowed(R3D_HUDUnit u, IEntity owner = null)`: True when the unit's display is off for stowing: with a glass bone, while the glass is turned past m_fGlassHideAngle (so it swings in and out with the glass); otherwise while the stow signal is not 0
@@ -297,8 +304,171 @@ Drawing context of one HUD frame, handed to every R3D_HUDSymbol. The HUD is coll
 - `void Line(array<vector> pts, bool closed = false)`: Polyline through screen points (units), clipped to the window
 - `void Seg(vector a, vector b)`: One straight line between two screen points
 - `void Circle(vector c, float radiusDeg, int segments = 20)`: Circle around a screen point, radius in degrees
-- `void Text(string text, vector p, float sizeDeg, int align = 1)`: Text centred vertically on p; align 0 left, 1 centre, 2 right of p; size is the letter height in degrees. Drawn only when the whole text box is inside the window.
+- `void Text(string text, vector p, float sizeDeg, int align = 1)`: Text centred vertically on p; align 0 left, 1 centre, 2 right of p; size is the letter height in degrees. Drawn only when the whole text box is inside the window. Cyrillic capitals (which the canvas font lacks) are drawn as strokes (see Glyph); other characters with the canvas font.
+- `int Byte(string s, int i)`: Byte i of a string, 0-255
 - `void ClipPolygon(array<float> poly, array<float> by)`: Clips convex polygon `poly` (x,y pairs) by convex polygon `by` (Sutherland-Hodgman); result in `poly`
+
+</details>
+
+## R3D_HUDGunPipper
+
+`class R3D_HUDGunPipper` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDGunPipper.c:10](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDGunPipper.c#L10)
+
+Gun pipper: where the rounds fired now will hit. Each frame a round is flown from the muzzle (the aircraft's velocity plus the muzzle speed along the gun line, gravity, air drag) until it meets the ground or an object; the pipper sits on that point as seen from the eye, so it shows the impact itself, parallax and drop included. The range to it goes to the flight data (AIMRNG fields) for range scales and dials, and an arc round the pipper shows it (full sweep at m_fArcRange, unwinding anticlockwise as the range closes). With no impact within m_fMaxTime the pipper sits on the round's path at m_fFreeRange, without the arc. Calibrate m_fDrag and m_fInherit against the game's own rounds (see the Su-25 test -r3dGunSight).
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `m_vMuzzle` | `vector` | 0 0 5 | Muzzle, model space (where the rounds appear) |
+| `m_vGunLine` | `vector` | 0 0 0 | Gun line from the nose, degrees: right, up (third value unused) |
+| `m_fMuzzleSpeed` | `float` | 870 | Muzzle speed, m/s |
+| `m_fInherit` | `float` | 1 | Share of the aircraft's velocity the round starts with |
+| `m_fDrag` | `float` | 0 | Air drag: deceleration = drag x speed squared, per metre |
+| `m_fGravity` | `float` | 9.81 | Gravity, m/s2 |
+| `m_fMaxTime` | `float` | 4 | Longest flight looked at, seconds |
+| `m_fStep` | `float` | 0.04 | Integration step, seconds |
+| `m_fMaxRange` | `float` | 4000 | The round is not followed past this range, metres |
+| `m_fFreeRange` | `float` | 1000 | With no impact: the pipper sits on the round's path at this range, metres |
+| `m_fArcRange` | `float` | 4000 | Range of the arc's full sweep, metres |
+| `m_fArcSweep` | `float` | 270 | Full sweep of the range arc, degrees |
+| `m_fRadius` | `float` | 1.1 | Range arc radius, degrees |
+| `m_fGap` | `float` | 0.25 | Gap round the centre dot, degrees |
+| `m_fDash` | `float` | 0.3 | Dash length of the cross, degrees |
+
+<details><summary>Script functions</summary>
+
+- `bool GetImpact(out vector impact)`: Last computed impact point (world) and whether there was one, for tests
+- `vector GunDir(IEntity owner)`: World direction of the gun line
+- `bool Solve(IEntity owner, vector velocity, out vector point)`: Flies a round from the muzzle; true with the impact point when it meets the ground or an object in time, otherwise false with the point on its path at m_fFreeRange (or its last point)
+- `void Draw(R3D_HUDDraw d)`
+
+</details>
+
+## R3D_HUDAccelCaret
+
+`class R3D_HUDAccelCaret` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDGunPipper.c:196](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDGunPipper.c#L196)
+
+Acceleration caret (Su-25): a short line fixed to the glass with a tick at its middle and a small triangle on it, right of the tick when the aircraft speeds up along its nose, left when it slows down
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `m_vPos` | `vector` | -6.8 4.7 0 | Left end of the line on the glass: degrees right of and above the boresight |
+| `m_fLength` | `float` | 2.3 | Line length, degrees |
+| `m_fFullScale` | `float` | 5 | Acceleration at either end, m/s2 |
+| `m_fSize` | `float` | 0.3 | Triangle size, degrees |
+
+<details><summary>Script functions</summary>
+
+- `void Draw(R3D_HUDDraw d)`
+
+</details>
+
+## R3D_HUDClimbArc
+
+`class R3D_HUDClimbArc` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDGunPipper.c:231](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDGunPipper.c#L231)
+
+Climb arc (Su-25): an arc right of a centre, climb rates in m/s along it (level at its middle, climbs above), a caret at the present rate and the rate boxed beside it
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `m_vCentre` | `vector` | 4.3 2.5 0 | Centre of the arc: degrees right of and above the boresight |
+| `m_fRadius` | `float` | 2.7 | Arc radius, degrees |
+| `m_fRange` | `float` | 30 | Climb rate at either end of the arc, m/s |
+| `m_fSweep` | `float` | 55 | Arc half sweep from level, degrees of angle |
+| `m_fTickStep` | `float` | 5 | Rate between ticks, m/s |
+| `m_vBox` | `vector` | 8.6 2.4 0 | Centre of the boxed readout: degrees right of and above the boresight |
+| `m_fTextSize` | `float` | 0.9 | Text height, degrees |
+| `m_fSize` | `float` | 1 | Scale of the symbol's own marks (ticks, carets, bars, box margins) |
+
+<details><summary>Script functions</summary>
+
+- `void Draw(R3D_HUDDraw d)`
+
+</details>
+
+## R3D_HUDPitchSpine
+
+`class R3D_HUDPitchSpine` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDGunPipper.c:311](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDGunPipper.c#L311)
+
+Pitch scale on a spine (Su-25): pitch compressed onto a vertical spine fixed to the glass, labelled every m_fLabelStep degrees on its left; the horizon a dashed line from the spine, and rungs (two short bars with a notch, pointing to the horizon) at the labelled angles. The horizon and the rungs turn with the bank about the spine.
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `m_fSpineX` | `float` | -2.4 | Spine, degrees right of the boresight |
+| `m_fTop` | `float` | 5.7 | Top of the spine, degrees above the boresight |
+| `m_fBottom` | `float` | -2.5 | Bottom of the spine, degrees above the boresight |
+| `m_fDatum` | `float` | 2.2 | Where the present pitch sits on the spine, degrees above the boresight |
+| `m_fScale` | `float` | 0.215 | Degrees of glass per degree of pitch |
+| `m_fLabelStep` | `float` | 10 | Degrees of pitch between labels and rungs |
+| `m_fHorizon` | `float` | 6 | Length of the dashed horizon from the spine, degrees |
+| `m_fTextSize` | `float` | 0.9 | Text height, degrees |
+| `m_fSize` | `float` | 1 | Scale of the symbol's own marks (ticks, carets, bars, box margins) |
+
+<details><summary>Script functions</summary>
+
+- `void Draw(R3D_HUDDraw d)`
+
+</details>
+
+## R3D_HUDVerticalScale
+
+`class R3D_HUDVerticalScale` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDGunPipper.c:403](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDGunPipper.c#L403)
+
+Vertical scale fixed to the glass (Su-25 range scale): numbered ticks on the left of a line, a hollow arrow on its right pointing at the present value of a flight data field; nothing while the field has no value
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `m_sField` | `string` | AIMRNG_KM | Flight data field |
+| `m_fMin` | `float` | 0 | Value at the bottom |
+| `m_fMax` | `float` | 8 | Value at the top |
+| `m_vBottom` | `vector` | -4.8 -8.2 0 | Bottom of the line: degrees right of and above the boresight |
+| `m_fLength` | `float` | 7.3 | Line length, degrees |
+| `m_fTickStep` | `float` | 1 | Value between ticks |
+| `m_fLabelStep` | `float` | 2 | Value between labels |
+| `m_fTextSize` | `float` | 0.8 | Text height, degrees |
+| `m_bAlways` | `bool` | 1 | Draw the scale while the field has no value (the arrow only then hidden) |
+| `m_fSize` | `float` | 1 | Scale of the symbol's own marks (ticks, carets, bars, box margins) |
+
+<details><summary>Script functions</summary>
+
+- `void Draw(R3D_HUDDraw d)`
+
+</details>
+
+## R3D_HUDAltitudeM
+
+`class R3D_HUDAltitudeM` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDGunPipper.c:473](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDGunPipper.c#L473)
+
+Altitude in metres (Su-25): radar altitude with a suffix (Cyrillic Р) while it is below m_fRadarBelow, barometric altitude above
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `m_vPos` | `vector` | 8.2 5.9 0 | Position on the glass: degrees right of and above the boresight |
+| `m_fRadarBelow` | `float` | 1500 | Radar altitude is shown below this height above the ground, metres (0: never) |
+| `m_sRadarSuffix` | `string` | Р | Suffix of the radar altitude |
+| `m_iAlign` | `int` | 1 | Alignment on the position |
+| `m_fTextSize` | `float` | 1.1 | Text height, degrees |
+
+<details><summary>Script functions</summary>
+
+- `void Draw(R3D_HUDDraw d)`
+
+</details>
+
+## R3D_HUDLaserMark
+
+`class R3D_HUDLaserMark` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDLaserMark.c:7](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDLaserMark.c#L7)
+
+Aiming mark of the aircraft's laser designator (R3D_LaserDesignatorComponent). Laser off: a small open diamond where the designator's boresight line meets the world, the point a laser-homing missile fired now would be sent to (drawn with its corners only while nothing is in range). Laser on: the diamond with a dot rides the held spot, with the range to it and m_sLabel beneath; it flashes when the spot nears the gimbal limits.
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `m_fSize` | `float` | 0.35 | Half size of the diamond, degrees |
+| `m_fTextSize` | `float` | 0.5 | Text size, degrees |
+| `m_sLabel` | `string` | ЛД | Label shown while the laser is on |
+
+<details><summary>Script functions</summary>
+
+- `void Draw(R3D_HUDDraw d)`
 
 </details>
 
@@ -369,7 +539,7 @@ Pitch ladder, conformal: a bar every step degrees above (solid) and below (dashe
 
 ## R3D_HUDFlightPath
 
-`class R3D_HUDFlightPath` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:138](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L138)
+`class R3D_HUDFlightPath` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:142](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L142)
 
 Flight path vector: where the aircraft is going (its velocity), conformal; at the boresight when slow
 
@@ -388,7 +558,7 @@ Flight path vector: where the aircraft is going (its velocity), conformal; at th
 
 ## R3D_HUDHeadingTape
 
-`class R3D_HUDHeadingTape` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:169](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L169)
+`class R3D_HUDHeadingTape` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:173](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L173)
 
 Heading tape fixed to the glass above the boresight: ticks every 5 degrees of heading, two digit labels every 10 (30 = 300), and the current heading boxed above the middle with a pointer
 
@@ -400,6 +570,7 @@ Heading tape fixed to the glass above the boresight: ticks every 5 degrees of he
 | `m_fMajorTick` | `float` | 0.5 | Major tick (every 10 degrees), degrees |
 | `m_fMinorTick` | `float` | 0.25 | Minor tick (every 5 degrees), degrees |
 | `m_fTextSize` | `float` | 0.9 | Text height, degrees |
+| `m_bBox` | `bool` | 1 | The current heading boxed above the tape (C-130J); off: only the pointer under it |
 
 <details><summary>Script functions</summary>
 
@@ -409,7 +580,7 @@ Heading tape fixed to the glass above the boresight: ticks every 5 degrees of he
 
 ## R3D_HUDDial
 
-`class R3D_HUDDial` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:232](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L232)
+`class R3D_HUDDial` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:241](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L241)
 
 Round dial fixed to the glass (C-130J style airspeed and altitude): a ring of ten dots, a needle that goes once round per m_fPerRev of the value (from the top, clockwise), the value in the middle
 
@@ -430,7 +601,7 @@ Round dial fixed to the glass (C-130J style airspeed and altitude): a ring of te
 
 ## R3D_HUDVerticalSpeedArc
 
-`class R3D_HUDVerticalSpeedArc` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:279](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L279)
+`class R3D_HUDVerticalSpeedArc` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:288](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L288)
 
 Vertical speed arc beside a dial (C-130J: left of the altimeter): marks for 0 and 1, 2, 3 thousand feet a minute up and down, and a caret at the present vertical speed
 
@@ -450,13 +621,13 @@ Vertical speed arc beside a dial (C-130J: left of the altimeter): marks for 0 an
 
 ## R3D_HUDReadout
 
-`class R3D_HUDReadout` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:336](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L336)
+`class R3D_HUDReadout` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:345](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L345)
 
 One line of text fixed to the glass: a prefix, a flight data field and a suffix ("G 279", "1.0g")
 
 | Setting | Type | Default | Description |
 | --- | --- | --- | --- |
-| `m_sField` | `string` | GS | Flight data field (see R3D_AircraftFlightData.FieldValue) |
+| `m_sField` | `string` | GS | Flight data field (see R3D_AircraftFlightData.FieldValue); empty: the prefix and suffix only (a fixed label) |
 | `m_iDecimals` | `int` | 0 | Decimals |
 | `m_sPrefix` | `string` |  | Text before the value |
 | `m_sSuffix` | `string` |  | Text after the value |
@@ -472,7 +643,7 @@ One line of text fixed to the glass: a prefix, a flight data field and a suffix 
 
 ## R3D_HUDTerrainWarning
 
-`class R3D_HUDTerrainWarning` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:371](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L371)
+`class R3D_HUDTerrainWarning` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:382](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L382)
 
 Terrain warning from R3D_TerrainAwarenessComponent (vehicle signal TAWSState): PULL UP blinking under a large X across the boresight (the break-away cue), FLY UP the same while the automatic fly-up flies, TERRAIN or SINK RATE as a steady caution. Nothing when the aircraft has no terrain awareness system.
 
@@ -492,7 +663,7 @@ Terrain warning from R3D_TerrainAwarenessComponent (vehicle signal TAWSState): P
 
 ## R3D_HUDWind
 
-`class R3D_HUDWind` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:426](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L426)
+`class R3D_HUDWind` : `R3D_HUDSymbol` · [scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c:437](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/scripts/Game/Cockpit/HUD/R3D_HUDSymbols.c#L437)
 
 Wind: an arrow showing which way the wind blows relative to the nose (up: tailwind, right: from the left) and its speed in knots under it
 
