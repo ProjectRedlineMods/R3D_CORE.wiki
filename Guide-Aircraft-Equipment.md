@@ -77,6 +77,16 @@ Each canopy (T-10, D-1, G-12, PGS-500) has its own area, drag, weight and load l
 
 *Heat haze behind the A-10 at full power (shown on the right engine)*
 
+**How it works**
+
+- **Bending the view.** Each nozzle gets a flat strip of almost fully transparent glass that always turns towards the camera. A ripple texture on the glass shifts what you see through it, so the background wobbles while the strip itself stays invisible. The game's own particles can't bend the view, which is why this isn't a smoke effect.
+- **Movement.** The ripple texture slides away from the nozzle, faster with more thrust. Each engine starts at a random point, so they don't shimmer in step.
+- **Length.** The plume grows from `m_fLengthIdle` to `m_fLengthFull` with thrust, and gets slightly wider.
+- **Strength.** The shimmer goes from `m_fIdleLevel` at idle to 1 at full thrust or power, and is lower while the engine is still spinning up. That value times `m_fStrengthScale` picks one of three glass materials: weak, medium or strong. Reverse thrust counts like forward thrust.
+- **Delay.** The plume follows a thrust change over about `m_fResponse` seconds, and fades out the same way when the engine stops.
+- **When you see less of it.** The shimmer is weaker when you look almost straight along the exhaust. The plume is hidden once it has faded out after the engine stops, and beyond `m_fMaxDistance` from the camera.
+- **Multiplayer.** Every player's game draws its own plumes from the engine state. A dedicated server draws nothing, and the effect sends no network traffic of its own.
+
 | Setting | What it does | Default |
 | --- | --- | --- |
 | `m_aPlumes` (`R3D_ExhaustHeatEntry`) | One per nozzle: engine index, nozzle point (+Z aft), radius, optional plume prefab and length multiplier | |
@@ -86,6 +96,38 @@ Each canopy (T-10, D-1, G-12, PGS-500) has its own area, drag, weight and load l
 | `m_fMaxDistance` | Hidden beyond this distance from the camera | 400 m |
 
 The default plume is `Prefabs/Effects/R3D_ExhaustHeat/R3D_HeatPlume.et`.
+
+**Setup:** add the component to the aircraft, with one entry per nozzle. This is the Su-25's:
+
+```
+R3D_ExhaustHeatComponent "{...}" {
+ m_aPlumes {
+  R3D_ExhaustHeatEntry "{...}" {
+   m_iEngineIndex 1
+   m_Nozzle PointInfo "{...}" {
+    PivotID "exhaust_l"
+    Angles 0 180 0
+   }
+   m_fRadius 0.36
+  }
+  R3D_ExhaustHeatEntry "{...}" {
+   m_iEngineIndex 2
+   m_Nozzle PointInfo "{...}" {
+    PivotID "exhaust_r"
+    Angles 0 180 0
+   }
+   m_fRadius 0.36
+  }
+ }
+ m_fLengthIdle 7
+ m_fLengthFull 18
+}
+```
+
+1. `m_iEngineIndex` is the engine's index in its `ADM_EngineComponent`.
+2. Put `m_Nozzle` at the centre of the exhaust opening: a bone or empty in `PivotID`, or just an `Offset` from the aircraft's origin, as on the A-10. `Angles 0 180 0` points it backwards.
+3. Set `m_fRadius` to the radius of the opening in metres. The plume's length and width scale with it.
+4. Look at it from the side at full power, against a runway line or trees. If a large nozzle shimmers too much, lower `m_fStrengthScale` (the A-10 uses 0.45).
 
 ## Weight counter panel
 
