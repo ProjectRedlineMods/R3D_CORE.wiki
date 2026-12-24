@@ -9,7 +9,7 @@ Single-seat ground attack jet for the US side in Arma Reforger. Mod: `R3D_A10` (
 ## What it can do
 
 - Attack ground targets by day and night, flown by a player or by the AI. Core's [[air support requests|Guide-Air-Operations]] send the AGM-65 version for the US side.
-- One gun and 11 store stations. The stations take rocket pods and bomb racks at a helicopter support station.
+- One gun and 11 store stations. The stations take rocket pods and bomb racks at a helicopter support station. By hand there you can attach them, load and unload single rounds, and take an empty pod or rack off again. Taking one off gives no supplies back.
 - Head-up display with speed, height, climb and the aiming symbols, plus a weapon panel.
 - Radar warning: a round scope in the cockpit shows where a radar is and how far it has got (search, tracking, lock, incoming), with tones.
 
