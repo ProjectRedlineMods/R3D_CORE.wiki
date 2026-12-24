@@ -73,6 +73,10 @@ Each canopy (T-10, D-1, G-12, PGS-500) has its own area, drag, weight and load l
 
 `R3D_ExhaustHeatComponent` gives each engine nozzle a nearly transparent, camera-facing glass plume that ripples aft and grows with thrust and RPM. All four R3D aircraft have it. It replaces the old `R3D_Aircraft_Exhaust_01` smoke modules (keep the damaged-engine smoke).
 
+![Heat haze behind the A-10 at full power](images/Heat_haze.gif)
+
+*Heat haze behind the A-10 at full power (shown on the right engine)*
+
 | Setting | What it does | Default |
 | --- | --- | --- |
 | `m_aPlumes` (`R3D_ExhaustHeatEntry`) | One per nozzle: engine index, nozzle point (+Z aft), radius, optional plume prefab and length multiplier | |
