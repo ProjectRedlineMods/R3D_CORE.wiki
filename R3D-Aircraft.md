@@ -1,71 +1,37 @@
 # R3D aircraft
 
-The Project Redline aircraft mods for Arma Reforger (Enfusion) that build on R3D Core. Each lives in its own repository (`ProjectRedlineMods/R3D_<name>`) with its art sources in `R3D_<name>_ART`. Load R3D Core with them; several can be loaded at once.
+The four Project Redline aircraft mods for Arma Reforger that build on R3D Core. Load Core with them; all four can be loaded together. Each has a page with what it can do, its game values, and how it is set up as an example for your own aircraft.
 
-| Aircraft | Repository | Prefabs | Role |
+| Aircraft | Role | Side | Good example of |
 | --- | --- | --- | --- |
-| [C-130J](#c-130j) | R3D_C130 | `R3D_C130.et` | transport: troops, vehicles, pallets, paradrops, supply flights |
-| [An-12B](#an-12b) | R3D_AN12B | `R3D_AN12B.et`, `R3D_AN12B_Red27.et` | transport: troops, cargo, paradrops, supply flights |
-| [A-10](#a-10) | R3D_A10 | `A10.et`, `A10_Maverick.et` | ground attack |
-| [Su-25](#su-25) | R3D_SU25 | `Su25.et`, `Su25_Bomber.et`, `Su25_CAS.et`, `Su25_Rockets.et` | ground attack |
+| **[[A-10|Aircraft-A-10]]** | ground attack | US | stores, loadout versions, AI air support |
+| **[[Su-25|Aircraft-Su-25]]** | ground attack | USSR | head-up display, instruments, several tanks |
+| **[[C-130J and C-130J-30|Aircraft-C-130]]** | transport | US | cargo, paradrops, screens, a second version from the first |
+| **[[An-12B|Aircraft-An-12B]]** | transport | USSR | needle instruments, turret, a prefab written by a script |
 
-All four have: the R3D flight model with the [[opt-in realism settings|Guide-Flight-Model-Options]] tuned to their published figures, the autopilot (AI flying, missions, crosswind landings), exhaust heat haze, a g limit, and the `R3D_` class names from Core PR 76.
+![C-130J-30](images/C130_air_front.png)
 
-## Flight limits
+## Side by side
 
-| Aircraft | Max bank | Max climb | Cruise | g limit |
-| --- | --- | --- | --- | --- |
-| C-130J | 30° | 9 m/s | 520 km/h | 2.5 |
-| An-12B | 30° | 9 m/s | 550 km/h | 2.5 |
-| A-10 | 60° | 25 m/s | 560 km/h | 7.3 / −3 |
-| Su-25 | 60° | 20 m/s | 650 km/h | 6.5 |
+|  | A-10 | Su-25 | C-130J-30 | C-130J | An-12B |
+| --- | --- | --- | --- | --- | --- |
+| Seats | 1 | 1 | 5 + 38 | 5 + 24 | 8 + 45 |
+| Empty weight, kg | 11,300 | 9,750 | 39,700 | 38,000 | 28,000 |
+| Largest load, kg | 7,300 | 4,400 | 19,051 | 19,051 | 20,000 |
+| Fuel, l | 6,000 | 3,750 | 28,500 | 28,500 | 27,900 |
+| Engines | 2 × 40.3 kN | 2 × 40.2 kN | 4 × 3,420 kW | 4 × 3,420 kW | 4 × 3,170 kW |
+| Cruise (AI), km/h | 560 | 650 | 520 | 520 | 550 |
+| Climb (AI), m/s | 25 | 20 | 6 | 9 | 9 |
+| Bank (AI) | 60° | 60° | 30° | 30° | 30° |
+| g limit | 7.3 / −3 | 6.5 | 2.5 | 2.5 | 2.5 |
 
-These are the autopilot's limits (`R3D_AutopilotComponent`) and the overstress limit (`R3D_AircraftOverstressComponent`).
+Game values from the prefabs merged on 24 December 2026, not real-world figures.
 
-## C-130J
+## What they share
 
-- **Getting in:** pilot and copilot climb the steps at the forward left crew door and walk to their seats; cargo passengers can board there too, or walk up the ramp. Opening a door from inside keeps you inside.
-- **Cargo bay:** 38 troop seats, two rotating jumpmaster seats aft of the jump doors (**Turn seat left/right**), vehicles and pallets on the cargo rails, ramp states closed, level and down.
-- **Loadmaster computer:** at the two monitors aft of the jump doors, choose **Loadmaster computer**. Six keys on each side, for mouse or gamepad:
+- Core's flight model with the [[realism settings|Guide-Flight-Model-Options]] each aircraft has switched on, and the autopilot for AI flying, missions and landings.
+- Keyboard, mouse, gamepad and [[joystick|Guide-Joystick]] controls.
+- Weight that follows fuel, people, cargo and stores, and a g limit.
+- Exhaust heat haze, and running engines that players who join later see correctly.
 
-  | Page | What it does |
-  | --- | --- |
-  | Status | doors, height, airspeed, ramp; sets the ramp closed, level or down |
-  | Load | empty weight, fuel, supplies, cargo, people, gross weight, takeoff limit, balance |
-  | Locks | cargo rail locks, locked or unlocked one after another |
-  | Airdrop | drop conditions, a 10, 6 or 1 minute countdown, release with two presses |
-  | Jump | red, green or no light, who decides, jump count |
-  | Manifest | who sits where |
-
-- **Paradrops and air drops:** jump lights at the rear, both jump doors and the ramp. It is the default aircraft for [[supply flights and VF-17 air drops|Guide-Air-Operations]].
-- **Weather and lights:** rain on the cockpit glass with the model's own wipers (wiper mode on a cockpit panel); interior light portals light the cabin when doors and ramp open.
-- **Weight panel:** takeoff limit 74,000 kg on Arland, Everon and elsewhere.
-- **Flight model:** propeller slipstream over the inner and outer wing sections, idle propeller drag, ground effect, drag due to lift, hull damage on both wings, corrected side force and full wind, crosswind landing settings (decrab at 3 m, centreline held through the flare), runway-end turn radius 22 m.
-
-## An-12B
-
-- **Variants:** the original and **Red 27** (its own hull, 24 separate parts and 38 textures).
-- **Cargo:** cargo doors with paradrop and air drop support; supply flight catalog entry.
-- **Flight model:** wing lift curve matched to wing theory for its aspect ratio, ground effect, drag due to lift, inertia that follows the weight, hull damage on both wings, corrected side force and full wind. Controls and yokes animate the right way.
-- The prefab is generated by `R3D_AN12B_ART/tools/make_prefab.py`: change values there too.
-
-## A-10
-
-- **Variants:** `A10.et` (clean) and `A10_Maverick.et` (with guided stores); hardpoint layouts for Mk82 and AGM-65 loads.
-- **Ejection seat:** hold Backspace for 1 s or use **Eject** at the seat ([[ejection seats|Guide-Aircraft-Equipment#ejection-seats]]).
-- **GAU-8:** looped audio with a clean seam and a one-shot wind-down; a twin projectile stream so the delivered rate holds at any frame rate.
-- **Rain** on the windscreen and canopy (no wipers).
-- **Weight panel:** Arland 15,000 kg, Everon 13,700 kg, elsewhere 20,830 kg. Stores count toward the weight.
-- **Ground handling:** keyboard-friendly nose wheel slew and ±25° rudder for crosswind takeoffs, plus Core's speed-limited nose wheel angle.
-- **Multiplayer:** `R3D_RackSlotSyncComponent` keeps stores in their slots for joining players.
-- **In progress:** a new A-10A model (with its own wreck, cockpit HUD and ejection seat model) is being set up locally and is not in the repository yet.
-
-## Su-25
-
-- **Variants:** `Su25.et`, `Su25_Bomber.et`, `Su25_CAS.et`, `Su25_Rockets.et`.
-- **Ejection seat** and `R3D_RackSlotSyncComponent`.
-- Store weights for its FAB racks, B-8M1 pods and GSh-30-2 rounds (Core PR 74), with AI aiming tables for its 30 mm rounds.
-
-## Not covered here
-
-The MD-500, UH-60, Mi-24V, F/A-18C and other repositories in the organisation are not part of the current release work.
+To build your own, start with [[Aircraft Setup|Aircraft-Setup]].

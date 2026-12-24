@@ -82,7 +82,7 @@ The default plume is `Prefabs/Effects/R3D_ExhaustHeat/R3D_HeatPlume.et`.
 | `m_fAirfieldRange` | Distance from a runway at which its limits apply (3 km) |
 | `m_bShowInAir` | Keep the panel in flight |
 
-Weight comes from `R3D_AircraftMassComponent.GetTotalMass()`: empty mass plus fuel, supplies, cargo, people and (with `m_bCountStores`) stores. The limits used by the R3D aircraft are on the [[R3D Aircraft|R3D-Aircraft]] page.
+Weight comes from `R3D_AircraftMassComponent.GetTotalMass()`: empty mass plus fuel, supplies, cargo, people and (with `m_bCountStores`) stores. The limits the R3D aircraft use are on their own pages: [[A-10|Aircraft-A-10]] and [[C-130|Aircraft-C-130]].
 
 ## Store weights
 

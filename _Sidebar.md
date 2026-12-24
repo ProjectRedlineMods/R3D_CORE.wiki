@@ -2,11 +2,18 @@
 
 **Guide**
 - [[Aircraft Setup|Aircraft-Setup]]
-- [[R3D Aircraft|R3D-Aircraft]]
 - [[Flight Model Options|Guide-Flight-Model-Options]]
 - [[Aircraft Equipment|Guide-Aircraft-Equipment]]
 - [[Air Operations|Guide-Air-Operations]]
+- [[Joystick, Throttle and Pedals|Guide-Joystick]]
 - [[Changelog|Changelog]]
+
+**Aircraft**
+- [[All four, side by side|R3D-Aircraft]]
+- [[A-10|Aircraft-A-10]]
+- [[Su-25|Aircraft-Su-25]]
+- [[C-130J and C-130J-30|Aircraft-C-130]]
+- [[An-12B|Aircraft-An-12B]]
 
 **Tutorials**
 - [[Flight Model|Tutorial-Flight-Model]]

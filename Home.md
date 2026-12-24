@@ -15,7 +15,7 @@ Several R3D aircraft mods can be loaded at the same time. Core stays generic: no
 ## Start here
 
 - **[[Aircraft Setup|Aircraft-Setup]]**: build a fixed-wing aircraft on R3D Core, from the model to a test flight.
-- **[[R3D Aircraft|R3D-Aircraft]]**: the C-130J, An-12B, A-10 and Su-25 mods and what each has.
+- **[[R3D Aircraft|R3D-Aircraft]]**: the four aircraft side by side, with a page for each: [[A-10|Aircraft-A-10]], [[Su-25|Aircraft-Su-25]], [[C-130J and C-130J-30|Aircraft-C-130]] and [[An-12B|Aircraft-An-12B]]. What they can do, their game values, and how they are set up.
 - **[[Changelog|Changelog]]**: what changed, by pull request.
 
 ## Guides
@@ -23,6 +23,7 @@ Several R3D aircraft mods can be loaded at the same time. Core stays generic: no
 - [[Flight Model Options|Guide-Flight-Model-Options]]: opt-in thrust lapse, propellers, ground effect, inertia, load balance and autopilot settings
 - [[Aircraft Equipment|Guide-Aircraft-Equipment]]: ejection seats, parachute cut-away, rain and wipers, heat haze, weight panel, g limit
 - [[Air Operations|Guide-Air-Operations]]: airfields, supply flights, VF-17 air drops, air missions and server settings
+- [[Joystick, Throttle and Pedals|Guide-Joystick]]: setting up your devices, and what has been tested
 
 ## Tutorials
 
