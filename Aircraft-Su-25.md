@@ -9,7 +9,7 @@ Single-seat ground attack jet for the Soviet side in Arma Reforger. Mod: `R3D_SU
 ## What it can do
 
 - Attack ground targets with a twin-barrel 30 mm gun, rockets and bombs. The AI has aiming tables for the gun rounds.
-- Ten stations. Eight of them take rocket pods and bomb racks at a helicopter support station; the two outermost stay empty for now.
+- Ten stations. Eight of them take rocket pods and bomb racks at a helicopter support station; the two outermost stay empty for now. By hand there you can attach them, load and unload single rounds, and take an empty pod or rack off again. Taking one off gives no supplies back.
 - Head-up display with gun aiming mark, heading, speed in km/h, height in metres, climb and range.
 - Working needle instruments in the cockpit.
 - Radar warning on a panel of lamps: direction, kind of radar and strength, with tones.
