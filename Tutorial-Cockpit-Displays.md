@@ -66,6 +66,10 @@ Screens only draw while the camera is within `m_fDrawDistance` (4 m) of them, te
 
 The HUD draws symbols as directions at infinity, projected from the player's camera every frame, so they stay on the horizon when the head moves and are clipped to the glass as seen from the eye.
 
+| C-130J-30 | Su-25 |
+| --- | --- |
+| ![C-130J-30 head-up display in flight](images/HUD_C130.png) | ![Su-25 head-up display in flight](images/HUD_SU25.png) |
+
 ### 1. A unit per seat
 
 `R3D_HUDUnit`, one per pilot seat that has a HUD:

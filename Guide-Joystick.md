@@ -12,6 +12,10 @@ R3D airplanes can be flown in Arma Reforger with a joystick, a throttle lever an
    - **Throttle Lever** is for a lever that stays where you leave it. Bind the whole axis in *Advanced keybinding*, with multiplier 50 % and offset 100 %.
    - **Rudder** and **Steer** (nose wheel) are separate rows. Bind both to the same pedals or twist.
 
+![Settings > Joysticks, category Airplane](images/Joystick_menu.png)
+
+*Settings > Joysticks, category Airplane*
+
 The lever takes the throttle when you move it by 2 %. While the autopilot flies it takes 15 %, and that ends the autopilot. For reverse, set the lever to idle and hold **Thrust Decrease** on the ground.
 
 The preset table, trim and all other details are in Core's [docs/JOYSTICK.md](https://github.com/ProjectRedlineMods/R3D_CORE/blob/update/reforger-latest/docs/JOYSTICK.md).

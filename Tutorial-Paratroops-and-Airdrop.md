@@ -1,5 +1,9 @@
 # Tutorial: Paratroops and Airdrop
 
+![Paratroopers leaving a C-130J-30 over the ramp](images/Paratroops_jump.png)
+
+*Paratroopers leaving a C-130J-30 over the ramp*
+
 `R3D_ParatroopDropComponent` lets passengers parachute out of an aircraft, and lets the loadmaster airdrop the loaded cargo over the ramp. The C-130 is the example: two paratroop doors and the ramp.
 
 How it plays:
@@ -49,6 +53,10 @@ An exit counts as open when its door is open (door index) and its signal is in r
 - `m_aJumpLights`: one `R3D_JumpLightFixture` per light, with its red and green lamp positions (aircraft frame). The C-130 has one by each door, green above red.
 - `m_bNeedsGreenLight`: passengers may only jump on green.
 
+| Red: wait | Green: jump |
+| --- | --- |
+| ![Red jump light by the door](images/Jump_light_red.png) | ![Green jump light by the door](images/Jump_light_green.png) |
+
 ## 4. Loadmaster actions
 
 Give the loadmaster's seats an action context (C-130: `JumpmasterActions`) and add:
@@ -65,6 +73,10 @@ Give the loadmaster's seats an action context (C-130: `JumpmasterActions`) and a
 ## 6. Cargo for airdrop
 
 Airdrop takes whatever is in the aircraft's cargo slot (`R3D_LoadableCargoSlot`), loaded with `R3D_LoadAircraftCargoAction`: any vehicle, or anything with an `R3D_LoadableCargoComponent` (Core's 463L pallet, `Prefabs/ZEL_Parachutes/ZEL_463L_Pallet.et`). See [[Tutorial: Cargo Bay, Ramp and Seats|Tutorial-Cargo-Bay-Ramp-and-Seats]].
+
+![A vehicle dropped from the C-130J-30 under its cargo parachute](images/Vehicle_airdrop.png)
+
+*A vehicle dropped from the C-130J-30 under its cargo parachute*
 
 ## Scripting a drop
 

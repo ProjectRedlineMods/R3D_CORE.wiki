@@ -24,6 +24,10 @@ AI take-off, landing and taxi need an airfield config: runways (thresholds, widt
 
 In Conflict, players build the **resupply radio station** composition at a base with a runway. A player of high enough rank uses **Use the resupply radio** to order a supply flight. The aircraft starts in the air off the map, lands, taxis to the base's supply dump, opens the ramp and offloads into the base's supplies, then taxis out, takes off and leaves. The player who ordered it gets the XP for the supplies delivered.
 
+![The resupply radio station: the radio on its table under the net](images/Resupply_radio.png)
+
+*The resupply radio station: the radio on its table under the net*
+
 Server settings, in `$profile:R3D/AirResupply.json` (defaults shown):
 
 | Key | Default | Meaning |
@@ -61,6 +65,10 @@ An air mission (`R3D_AirMissionEntity`) is an AI aircraft route with actions at 
 3. Each waypoint has a name, a position relative to the mission entity (move or rotate the entity to move the whole route), an altitude AGL or ASL, the speed on the leg into it, and its actions.
 
 The viewport shows each waypoint with altitude, speed, time from the start and its actions. Legs turn **red** when a check fails: terrain clearance (60 m), climb and descent, turns that don't fit the leg speed, a 2 km straight run-in before a drop, unknown runways, and a final leg more than 60° off the runway. Right-click the mission for **check route**, **preview flight** (a ghost aircraft at 4×) and **print waypoint ETAs**.
+
+![A drop run in the World Editor: waypoints with altitude, speed, time and actions](images/Air_mission_editor.png)
+
+*A drop run in the World Editor: waypoints with altitude, speed, time and actions*
 
 | Action | Does |
 | --- | --- |

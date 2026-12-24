@@ -10,6 +10,10 @@ Optional components an aircraft mod adds to its prefab in Arma Reforger (Enfusio
 
 **In game:** hold **Backspace** for 1 s (`R3D_AirplaneEject`), or use the **Eject** action at the seat. The canopy goes, then each occupied ejection seat leaves in turn under the occupant's faction parachute. It works parked as well; at speed the parachute waits until the airflow has slowed the occupant. Inverted, the seat launches downwards.
 
+| Leaving the aircraft | Under the parachute |
+| --- | --- |
+| ![The pilot leaves a Su-25](images/Ejection.png) | ![The pilot under the parachute](images/Ejection_chute.png) |
+
 **Setup:**
 
 ```
@@ -50,6 +54,10 @@ Each canopy (T-10, D-1, G-12, PGS-500) has its own area, drag, weight and load l
 ## Windshield rain and wipers
 
 `R3D_WindshieldRainComponent` puts rain on the aircraft glass: bead layers that land and fade in cycles, runoff that runs down, and streaks that blow back with airspeed. Their number follows the weather's rain strength. Used by the C-130 (with wipers) and the A-10 (no wipers).
+
+![Rain on the C-130J-30 windshield with the wipers on](images/Rain_wipers.png)
+
+*Rain on the C-130J-30 windshield with the wipers on*
 
 | Setting | What it does |
 | --- | --- |
