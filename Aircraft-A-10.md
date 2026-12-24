@@ -29,7 +29,7 @@ Single-seat ground attack jet for the US side in Arma Reforger. Mod: `R3D_A10` (
 
 A layout with Mk82 bombs on two stations and M260 rocket pods on the other nine is ready to use as `VehParts/WeapSystems/A10_Hardpoints_Loaded_Mk82.et`. No aircraft prefab uses it yet.
 
-Store groups, as the pilot steps through them: gun, 2 and 10, 3 and 9, then 4 to 8. Stations 1 and 11 are in no group yet, so stores there can't be selected.
+Store groups, as the pilot steps through them: gun, 2 and 10, 3 and 9, 4 to 8, then 1 and 11. The Maverick version has one more for its two missiles on 3 and 9.
 
 ## Stats
 
