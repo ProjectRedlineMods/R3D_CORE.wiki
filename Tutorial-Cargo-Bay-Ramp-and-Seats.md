@@ -27,6 +27,10 @@ Tips for a walkable bay:
 
 ## Ramp
 
+![The C-130J-30 with its ramp down](images/C130_ramp.png)
+
+*The C-130J-30 with its ramp down*
+
 `R3D_ToggleAircraftRampAction` steps a ramp (or any door driven by a signal) through named states:
 
 | Setting | C-130 |
@@ -57,6 +61,10 @@ Make your own loadable object (a crate, a pallet): give it physics (a rigid body
 ## Folding seats
 
 Side-wall seats that fold up when not in use:
+
+![The C-130J-30's hold with the troop seats down on both sides](images/C130_bay_aft.png)
+
+*The C-130J-30's hold with the troop seats down on both sides*
 
 1. Put the seats' compartments on a seat part, and add `R3D_FoldingSeatComponent` to it with a signal (one per part; C-130: `CargoSeatsDown09`) and the lowered seats' mesh.
 2. Add an `R3D_FoldSeatAction` with the same signal, in the seats' contexts, to lower and raise them by hand.

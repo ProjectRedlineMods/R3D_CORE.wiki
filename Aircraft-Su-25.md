@@ -13,6 +13,11 @@ Single-seat ground attack jet for the Soviet side in Arma Reforger. Mod: `R3D_SU
 - Head-up display with gun aiming mark, heading, speed in km/h, height in metres, climb and range.
 - Working needle instruments in the cockpit.
 - Radar warning on a panel of lamps: direction, kind of radar and strength, with tones.
+
+![The radar warning lamps at two moments](images/SU25_warning_lamps.png)
+
+*The radar warning lamps at two moments*
+
 - Ejection seat with its own seat model, opening canopy, engine heat haze, dust and smoke at touchdown, and it can ditch on water.
 - Hull, both engines and all three fuel tanks take damage separately.
 

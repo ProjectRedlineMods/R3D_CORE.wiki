@@ -4,6 +4,10 @@
 
 It is driven from script; there is no player key for it. Every function and setting: [Reference: Aircraft Systems](Reference-Aircraft-Systems#r3d_autopilotcomponent).
 
+![An An-12B in flight, flown by the autopilot](images/AN12B_air_rear.png)
+
+*An An-12B in flight, flown by the autopilot*
+
 ## Setup
 
 Add `R3D_AutopilotComponent` to the aircraft. Its defaults suit a transport aircraft; the settings to check first are the cruise and approach speeds, the largest bank angle, and the landing settings (final approach length, flare, touchdown). Its landing speeds scale with the aircraft's physics mass (heavier lands faster), so a mass that follows the load (`R3D_AircraftMassComponent`) gives better landings.

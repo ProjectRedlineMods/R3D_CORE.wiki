@@ -41,6 +41,10 @@ Any player under an open parachute (T-10, D-1 or the plain one) can **hold Backs
 
 A player who comes down into a tree hangs there, with a hint on screen, until they cut away. AI jumpers are not caught by trees.
 
+![Hanging in a tree: the hint and the Cut away action](images/Cut_away.png)
+
+*Hanging in a tree: the hint and the Cut away action*
+
 Each canopy (T-10, D-1, G-12, PGS-500) has its own area, drag, weight and load limit, and a jumper's weight is 85 kg plus what they carry. See `docs/PARACHUTES.md`.
 
 ## Windshield rain and wipers
@@ -83,6 +87,10 @@ The default plume is `Prefabs/Effects/R3D_ExhaustHeat/R3D_HeatPlume.et`.
 | `m_bShowInAir` | Keep the panel in flight |
 
 Weight comes from `R3D_AircraftMassComponent.GetTotalMass()`: empty mass plus fuel, supplies, cargo, people and (with `m_bCountStores`) stores. The limits the R3D aircraft use are on their own pages: [[A-10|Aircraft-A-10]] and [[C-130|Aircraft-C-130]].
+
+![The weight panel in the C-130J-30: weight now, the limit here, and what is left](images/Weight_panel.png)
+
+*The weight panel in the C-130J-30: weight now, the limit here, and what is left*
 
 ## Store weights
 

@@ -2,6 +2,10 @@
 
 AI-flown aircraft that do jobs in an Arma Reforger (Enfusion) scenario: supply flights to Conflict bases, air drops called in from a marker panel, and air missions placed in the World Editor. They all fly on `R3D_AutopilotComponent` and run on the server. Classes and settings: [[Reference: Air Operations|Reference-Air-Operations]].
 
+![A C-130J-30 in flight; it can fly supply runs and air drops](images/C130_air_rear.png)
+
+*A C-130J-30 in flight; it can fly supply runs and air drops*
+
 **On this page:** [Which aircraft fly them](#which-aircraft-fly-them) · [Airfields](#airfields) · [Airfield resupply](#airfield-resupply) · [Air drops from the VF-17 panel](#air-drops-from-the-vf-17-panel) · [Air missions in the World Editor](#air-missions-in-the-world-editor) · [Attack action](#attack-action-work-in-progress)
 
 ## Which aircraft fly them
@@ -39,6 +43,10 @@ Example: `{ "cooldownSeconds": 900, "maxSupplies": 1000 }`
 1. A **Lieutenant or higher** takes the folded **VF-17 panel** from the faction arsenal (US, USSR and FIA, next to the binoculars and radios), drops it and uses **Lay out VF-17 panel**.
 2. With a **backpack long-range radio** (the handheld squad radio doesn't count), within 10 m of the panel, they use **Request supply drop** or **Request paradrop**.
 3. The drop aircraft flies in from 12 km, slows to about 240 km/h at 200 m with half flaps, opens the ramp and drops either a pallet that lands as a **1000-supply container**, or a **rifle squad** of the faction (up to 8) that forms up on the panel with a defend waypoint. Then it flies out and is removed.
+
+![The VF-17 marker panel on the grass](images/VF17_panel.png)
+
+*The VF-17 marker panel on the grass*
 
 Each faction gets **one supply drop and one paradrop per 30 minutes**. The panel removes itself after 20 minutes, or 2 minutes after its drop is down. Ranks exist only in Conflict, so elsewhere nobody can lay out the panel.
 

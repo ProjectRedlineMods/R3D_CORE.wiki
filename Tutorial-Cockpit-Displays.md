@@ -31,6 +31,10 @@ Formatting: a number of decimals after a colon (`{VS:1}`); a tape label rounded 
 
 ## MFD screens
 
+![The C-130J-30's screens: flight display, engine and system pages](images/Displays_C130.png)
+
+*The C-130J-30's screens: flight display, engine and system pages*
+
 ### 1. The screen part
 
 Each screen is a cockpit part in a slot of the aircraft's `SlotManagerComponent`. Its screen material's colour map (BCRMap) is **`$rendertarget`**: the component draws a UI layout into it.

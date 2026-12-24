@@ -12,6 +12,12 @@ R3D Core is the base mod of Project Redline. It holds the shared code and base d
 
 Several R3D aircraft mods can be loaded at the same time. Core stays generic: no aircraft is named in Core's data, and aircraft mods keep their own setup to themselves.
 
+| [A-10](Aircraft-A-10) | [Su-25](Aircraft-Su-25) |
+| --- | --- |
+| ![A-10 in flight](images/A10_air_side.png) | ![Su-25 in flight](images/SU25_air_side.png) |
+| **[C-130J and C-130J-30](Aircraft-C-130)** | **[An-12B](Aircraft-An-12B)** |
+| ![C-130J-30 in flight](images/C130_air_side.png) | ![An-12B in flight](images/AN12B_air_rear.png) |
+
 ## Start here
 
 - **[[Aircraft Setup|Aircraft-Setup]]**: build a fixed-wing aircraft on R3D Core, from the model to a test flight.

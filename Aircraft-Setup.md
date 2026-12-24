@@ -2,6 +2,10 @@
 
 How to build a fixed-wing aircraft on R3D Core: what goes in the model, which components the prefab needs, and how to check it flies. The worked example throughout is the R3D C-130.
 
+![The C-130J-30, the worked example on this page](images/C130_ground_front.png)
+
+*The C-130J-30, the worked example on this page*
+
 Four finished aircraft show the same steps with their own numbers: **[[A-10|Aircraft-A-10]]** (stores, loadout versions, AI air support), **[[Su-25|Aircraft-Su-25]]** (head-up display, instruments, several tanks), **[[C-130J and C-130J-30|Aircraft-C-130]]** (cargo, paradrops, screens, a second version made from the first) and **[[An-12B|Aircraft-An-12B]]** (needle instruments, turret, a prefab written by a script).
 
 Core gives you code, base prefabs and generic base data. Everything that belongs to one aircraft (its wings, engines, curves, lights, seats) lives in that aircraft's own mod. Several R3D aircraft mods must load at the same time, so an aircraft mod never overrides a vanilla or Core resource (see [Loading several aircraft mods](#loading-several-aircraft-mods)).

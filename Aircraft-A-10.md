@@ -12,6 +12,11 @@ Single-seat ground attack jet for the US side in Arma Reforger. Mod: `R3D_A10` (
 - One gun and 11 store stations. The stations take rocket pods and bomb racks at a helicopter support station.
 - Head-up display with speed, height, climb and the aiming symbols, plus a weapon panel.
 - Radar warning: a round scope in the cockpit shows where a radar is and how far it has got (search, tracking, lock, incoming), with tones.
+
+![The radar warning scope at two moments](images/A10_warning_scope.png)
+
+*The radar warning scope at two moments*
+
 - Ejection seat, rain on the windscreen and canopy, engine heat haze, position, formation and landing lights.
 - Damage to the hull and to each engine counts separately.
 

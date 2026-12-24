@@ -2,6 +2,10 @@
 
 Setting up `ADM_FixedWingSimulation` so an aircraft takes off, trims and lands like the real one. The C-130's numbers are used as the example. Every setting is listed in [[Reference: Flight Model|Reference-Flight-Model]]; how the prefab fits together is in [[Aircraft Setup|Aircraft-Setup]].
 
+![The C-130J-30 in flight](images/C130_air_front.png)
+
+*The C-130J-30 in flight*
+
 ## Axes and units
 
 - Model space: **+Z forward, +Y up, +X right**. Positions are metres from the model origin.
